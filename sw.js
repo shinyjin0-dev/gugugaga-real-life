@@ -1,9 +1,11 @@
 /* 리얼 3D 구구가가 라이프 – PWA 서비스 워커
  * - HTML/내비게이션: network-first (최신 버전 우선, 오프라인 시 캐시 폴백)
+ *   · v3: HTTP 캐시(max-age=600)를 건너뛰고 매번 서버에 재확인(cache: 'no-cache')해서
+ *     새 버전이 올라오면 다음 실행에 바로 반영
  * - 정적 에셋: stale-while-revalidate (캐시 먼저 응답 후 백그라운드 갱신)
  * - 외부 origin 요청: 건드리지 않음
  */
-const CACHE = 'gugugaga-life-v2';
+const CACHE = 'gugugaga-life-v3';
 const SCOPE = self.registration.scope;
 const CORE = [
   SCOPE,
@@ -18,7 +20,8 @@ const CORE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(CORE))
+      /* v3: 설치 캐시도 HTTP 캐시를 건너뛰고 새로 받아요 */
+      .then((cache) => cache.addAll(CORE.map((u) => new Request(u, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -53,7 +56,7 @@ self.addEventListener('fetch', (event) => {
   // 1) HTML / 내비게이션: network-first, 오프라인일 때 캐시 폴백
   if (isHtmlRequest(request, url)) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           putInCache(request, response);
           return response;
@@ -74,7 +77,7 @@ self.addEventListener('fetch', (event) => {
   // 2) 정적 에셋: stale-while-revalidate
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then((cached) => {
-      const network = fetch(request)
+      const network = fetch(request, { cache: 'no-cache' })
         .then((response) => {
           putInCache(request, response);
           return response;

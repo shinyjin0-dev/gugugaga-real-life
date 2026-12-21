@@ -8252,6 +8252,13 @@ if ('serviceWorker' in navigator) {
       console.warn('Service worker registration failed:', err);
     });
   });
+  /* v3: 새 서비스 워커가 활성화되면 한 번 새로고침해서 최신 화면으로 바꿔요 */
+  var swRefreshed = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (swRefreshed) return;
+    swRefreshed = true;
+    window.location.reload();
+  });
 }
 </script>
 </body>
