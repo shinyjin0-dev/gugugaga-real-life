@@ -72,8 +72,7 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
 #livingDock{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;}
 #livingDock .main-btn{font-size:10.2px;letter-spacing:-.55px;padding:0 1px;}
 #walkDock{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
-#btnWalkAdopt{grid-column:span 2;}
-#walkDock .main-btn{font-size:11.5px;}
+#walkDock .main-btn{font-size:11.2px;}
 .walkGuide{position:absolute;left:10px;right:66px;top:calc(var(--safe-t) + 214px);z-index:10;pointer-events:none;text-align:center;background:rgba(255,255,255,.92);border-radius:14px;padding:7px 10px;font-family:'Jua',sans-serif;font-size:12.5px;line-height:1.3;color:#2f5134;box-shadow:0 4px 12px rgba(40,80,50,.14);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .walkGuide.hidden{display:none !important;}
 #martDock{grid-template-columns:1fr;gap:6px;}
@@ -158,6 +157,18 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
 .expr-opt span{font-size:20px;}
 .expr-opt:active{transform:translateY(2px);box-shadow:none;}
 .expr-opt.sel{background:#ffe0ee;outline:2px solid #ff7ea8;}
+#becomeGuguBtn{height:44px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(40,20,60,.16);font-family:'Jua',sans-serif;font-size:11.5px;color:#3d2f4e;white-space:nowrap;border:1.5px solid #ffd5ea;}
+#becomeGuguBtn.sel{background:linear-gradient(180deg,#5b6680,#3a4258);color:#fff;border-color:#2c3345;}
+#povBar{position:absolute;left:50%;bottom:calc(var(--safe-b) + 18px);transform:translateX(-50%);z-index:26;display:flex;gap:4px;padding:7px 8px;border-radius:999px;background:rgba(34,38,54,.86);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.32);max-width:96%;}
+#povBar.hidden{display:none !important;}
+.pov-btn{height:44px;padding:0 8px;border-radius:999px;background:#fff;color:#2b2434;font-family:'Jua',sans-serif;font-size:11.5px;white-space:nowrap;box-shadow:0 3px 0 #d9d0e8;}
+.pov-btn:active{transform:translateY(2px);box-shadow:none;}
+.pov-btn.say{background:#ffe1f0;color:#9b275c;}
+.pov-btn.exit{background:#ff6c8f;color:#fff;box-shadow:0 3px 0 #d04065;}
+#povPad{position:absolute;left:14px;bottom:calc(var(--safe-b) + 78px);z-index:26;display:grid;grid-template-columns:repeat(3,44px);gap:4px;padding:6px;border-radius:18px;background:rgba(34,38,54,.55);backdrop-filter:blur(6px);}
+#povPad.hidden{display:none !important;}
+.pov-dir{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.92);color:#2b2434;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.18);}
+.pov-dir:active{transform:translateY(2px);box-shadow:none;background:#ffe1f0;}
 </style>
 </head>
 <body>
@@ -175,6 +186,7 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
       <button id="gugaBtn" aria-label="작은 동생 구가 데려오기·돌려보내기" aria-pressed="true">🎀 구가</button>
       <button id="gugaOnlyBtn" aria-label="구가만 키우기" aria-pressed="false">💗 구가만</button>
       <button id="skyOnlyBtn" aria-label="구구가만 키우기" aria-pressed="false">🩵 구구가만</button>
+      <button id="becomeGuguBtn" aria-label="구가가 되어보기" aria-pressed="false">🐧 되보기</button>
     </div>
   </div>
 
@@ -204,6 +216,7 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
     <button id="btnWalkProne" class="main-btn prone"><span class="ic">⬇️</span><span>엎드려!</span></button>
     <button id="btnWalkArms" class="main-btn arms"><span class="ic">🤗</span><span>구가도 안기</span></button>
     <button id="btnWalkAdopt" class="main-btn sky"><span class="ic">🩵</span><span>구구가 입양</span></button>
+    <button id="btnWalkSkyWalk" class="main-btn walk"><span class="ic">🐾</span><span>구구가 걷기</span></button>
     <button id="btnWalkHome" class="main-btn home"><span class="ic">🏠</span><span>집으로</span></button>
   </div>
   <div id="walkGuide" class="walkGuide hidden"><span id="walkGuideTxt"></span></div>
@@ -253,7 +266,29 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
       <button id="actLeash" class="act-btn leash">🦴 목줄</button>
       <button id="actProne" class="act-btn prone">⬇️ 엎드려!</button>
       <button id="actArms" class="act-btn arms">🤗 구가도 안기</button>
+      <button id="actSkyWalk" class="act-btn walk">🐾 구구가 걷기</button>
+      <button id="actBecomeGugu" class="act-btn">🐧 구가가 되보기</button>
     </div>
+  </div>
+
+  <div id="povPad" class="hidden">
+    <button class="pov-dir" id="povNW" data-dx="-1" data-dz="1">↖️</button>
+    <button class="pov-dir" id="povN" data-dx="0" data-dz="1">⬆️</button>
+    <button class="pov-dir" id="povNE" data-dx="1" data-dz="1">↗️</button>
+    <button class="pov-dir" id="povW" data-dx="-1" data-dz="0">⬅️</button>
+    <button class="pov-dir" id="povC" data-dx="0" data-dz="0">🐾</button>
+    <button class="pov-dir" id="povE" data-dx="1" data-dz="0">➡️</button>
+    <button class="pov-dir" id="povSW" data-dx="-1" data-dz="-1">↙️</button>
+    <button class="pov-dir" id="povS" data-dx="0" data-dz="-1">⬇️</button>
+    <button class="pov-dir" id="povSE" data-dx="1" data-dz="-1">↘️</button>
+  </div>
+  <div id="povBar" class="hidden">
+    <button id="povLeft" class="pov-btn">⬅️ 뒤뚱</button>
+    <button id="povGuga" class="pov-btn say">🗣️ 구가!</button>
+    <button id="povGugugaga" class="pov-btn say">🗣️ 구구가가!</button>
+    <button id="povOwner" class="pov-btn say">🖐️ 주인님!</button>
+    <button id="povRight" class="pov-btn">➡️ 뒤뚱</button>
+    <button id="povExit" class="pov-btn exit">✖</button>
   </div>
 
   <button id="exprBtn" aria-label="표정 바꾸기">😊</button>
@@ -335,8 +370,10 @@ var DOM = {};
     'sheetBackdrop', 'playSheet', 'sheetClose', 'sheetGrid', 'actPet', 'actSlap', 'actThrow', 'actSpin',
     'actTalk', 'actLie', 'actCookie', 'actCage', 'exprBtn', 'exprBar', 'exprIdle', 'exprHappy', 'exprAngry', 'exprPout', 'exprTeary', 'exprSleepy', 'hint', 'hintTxt', 'toast', 'eduBtn',
     'gugaBtn', 'btnSchool', 'btnCage', 'schoolDock', 'btnPenThrow', 'btnTeacher', 'btnSchoolHome', 'schoolGuide', 'schoolGuideTxt',
-    'hudTop', 'hudBottom', 'gugaOnlyBtn', 'skyOnlyBtn', 'btnWalk', 'btnAdopt', 'walkDock', 'btnWalkLeash', 'btnWalkProne', 'btnWalkArms', 'btnWalkAdopt', 'btnWalkHome', 'walkGuide', 'walkGuideTxt',
-    'actLeash', 'actProne', 'actArms'];
+    'hudTop', 'hudBottom', 'gugaOnlyBtn', 'skyOnlyBtn', 'becomeGuguBtn', 'btnWalk', 'btnAdopt', 'walkDock', 'btnWalkLeash', 'btnWalkProne', 'btnWalkArms', 'btnWalkAdopt', 'btnWalkSkyWalk', 'btnWalkHome', 'walkGuide', 'walkGuideTxt',
+    'actLeash', 'actProne', 'actArms', 'actSkyWalk', 'actBecomeGugu',
+    'povBar', 'povLeft', 'povGuga', 'povGugugaga', 'povOwner', 'povRight', 'povExit',
+    'povPad', 'povNW', 'povN', 'povNE', 'povW', 'povC', 'povE', 'povSW', 'povS', 'povSE'];
   for (var i = 0; i < ids.length; i++) DOM[ids[i]] = document.getElementById(ids[i]);
 })();
 var CTX = DOM.stage.getContext('2d');
@@ -344,7 +381,7 @@ var CTX = DOM.stage.getContext('2d');
 /* ---------- 상태 ---------- */
 var st = {
   scene: 'living', greet: '', t: 0, W: 390, H: 844, dpr: 1, muted: false, happy: 70,
-  whoOnly: 'all',
+  whoOnly: 'all', povGugu: false, povWaddle: 0, povWaddleT: 0, povFlapT: 0, povHandT: 0, povAct: null, povActT: 0, povActDur: 1, povAutoT: 2.5, povCryT: 0, povX: 0, povZ: 0, povTx: 0, povTz: 0, povMoveX: 0, povMoveZ: 0,
   fade: 1, pending: null,
   shakeT: 0, shakeAmp: 0,
   hintT: 0, toastT: 0,
@@ -3804,7 +3841,8 @@ var SKY = {
   on: false, held: true,
   expr: 'happy', exprT: 0, poutT: 0, mood: 'happy', moodT: 2.4,
   squash: 0, squashV: 0, pop: 0, blinkT: 2.1,
-  heartT: 0.35, sparkT: 0.6, sayT: 7, petT: -9, tearsT: 0
+  heartT: 0.35, sparkT: 0.6, sayT: 7, petT: -9, tearsT: 0,
+  walkT: 0, walkX: 0, dustT: 0.3
 };
 var SKY_DRAWN = { key: null, count: 0, x: 0, y: 0, h: 0, w: 0, S: 0 };
 
@@ -3847,14 +3885,55 @@ function discrimActive() {
   return st.whoOnly === 'all' && SKY.on && SKY.held && GU.on && GU.leash && !GU.inArms && !GU.inCage && !GU.inArms;
 }
 
-/* 화면 앞쪽 품(안기 포즈) 위치 — 살짝 둥실둥실 */
+/* 화면 앞쪽 품(안기 포즈) 또는 바닥 걷기 위치 */
 function skyGeom() {
   var m = bgMap(0, 0);
   var S = 425 * m.s / 1.16 * SKY_SCALE;
   var SH = 1.27 * S;
+  if (!SKY.held) {
+    var ga = (GU.onBed && st.scene === 'bedroom') ? GUGA_ANCHOR.bedOn : (GUGA_ANCHOR[st.scene] || GUGA_ANCHOR.living);
+    var gm = bgMap(ga.bx, ga.by);
+    var baseX = st.whoOnly === 'sky' ? st.W * 0.5 : st.W * 0.74;
+    var ox = clamp(baseX + (SKY.walkX || 0), st.W * 0.16, st.W * 0.86);
+    var oy = gm.y + 0.03 * SH;
+    return { ox: ox, oy: oy, S: S, h: SH, w: SH * (482 / 720), k: m.s, gx: ox, gy: gm.y };
+  }
   var cx = st.W * 0.5 + Math.sin(st.t * 1.05) * 0.02 * st.W;
-  var oy = st.H * 0.425 + Math.sin(st.t * 2.2) * 0.02 * S;
-  return { ox: cx, oy: oy, S: S, h: SH, w: SH * (482 / 720), k: m.s, gx: st.W * 0.5 };
+  var oy2 = st.H * 0.425 + Math.sin(st.t * 2.2) * 0.02 * S;
+  return { ox: cx, oy: oy2, S: S, h: SH, w: SH * (482 / 720), k: m.s, gx: st.W * 0.5, gy: oy2 };
+}
+function setSkyHeld(val) {
+  if (!SKY.on) {
+    adoptSky();
+    if (!val) setSkyHeld(false);
+    return;
+  }
+  val = !!val;
+  if (SKY.held === val) return;
+  SKY.held = val;
+  if (!val) {
+    SKY.squash = -0.35; SKY.squashV = 0; SKY.dustT = 0.15;
+    var G1 = skyGeom();
+    fxDust(G1.ox, G1.gy, 4);
+    playSfx('pop', 0.45);
+    gugaVoice('gu', 1.54);
+    say(pick(['구구가~ 🐾', '구~ 🩵']), { dur: 1.9 });
+    toast('🐾 하늘색 구구가를 바닥에 내려놓았어요! 아장아장 걸어 다녀요~');
+  } else {
+    SKY.squash = 0.55; SKY.squashV = 0; SKY.heartT = 0.12;
+    var G2 = skyGeom();
+    fxHearts(G2.ox, G2.oy - 0.55 * G2.h, 6);
+    fxSparkles(G2.ox, G2.oy - 0.5 * G2.h, 8);
+    playSfx('sparkle', 0.55);
+    gugaVoice('gu', 1.5);
+    say(pick(['구구가~ 💕', '구~ 🩵']), { dur: 1.9 });
+    toast('🤗 하늘색 구구가를 다시 따뜻한 품에 안았어요!');
+  }
+  if (typeof refreshCareBtns === 'function') refreshCareBtns();
+}
+function toggleSkyHeld() {
+  if (!SKY.on) { adoptSky(); return; }
+  setSkyHeld(!SKY.held);
 }
 function hitSky(x, y) {
   if (!skyVisible()) return false;
@@ -3919,12 +3998,55 @@ function updateSky(dt) {
   if (SKY.exprT > 0) { SKY.exprT -= dt; if (SKY.exprT <= 0) SKY.expr = 'happy'; }
   if (SKY.poutT > 0) SKY.poutT -= dt;
   if (SKY.moodT > 0) SKY.moodT -= dt;
+  if (st.povGugu) {
+    if (st.povWaddleT > 0) st.povWaddleT = Math.max(0, st.povWaddleT - dt);
+    if (st.povFlapT > 0) st.povFlapT = Math.max(0, st.povFlapT - dt);
+    if (st.povHandT > 0) st.povHandT = Math.max(0, st.povHandT - dt);
+    if (st.povCryT > 0) st.povCryT = Math.max(0, st.povCryT - dt);
+    if (st.povMoveX || st.povMoveZ) {
+      var mvL = Math.hypot(st.povMoveX || 0, st.povMoveZ || 0) || 1;
+      st.povTx = clamp((st.povX || 0) + (st.povMoveX / mvL) * 0.45, -1.6, 1.6);
+      st.povTz = clamp((st.povZ || 0) + (st.povMoveZ / mvL) * 0.45, -1.3, 1.3);
+    }
+    var dxp = (st.povTx || 0) - (st.povX || 0);
+    var dzp = (st.povTz || 0) - (st.povZ || 0);
+    var dp = Math.hypot(dxp, dzp);
+    if (dp > 0.015) {
+      var spd = Math.min(dp, dt * 1.65);
+      st.povX = clamp((st.povX || 0) + (dxp / dp) * spd, -1.6, 1.6);
+      st.povZ = clamp((st.povZ || 0) + (dzp / dp) * spd, -1.3, 1.3);
+      st.povWaddle = dxp >= 0 ? 1 : -1;
+      st.povWaddleT = Math.max(st.povWaddleT, 0.14);
+      st.povFlapT = Math.max(st.povFlapT, 0.12);
+    }
+    if (st.povActT > 0) {
+      st.povActT = Math.max(0, st.povActT - dt);
+      if (st.povActT <= 0) st.povAct = null;
+    } else {
+      st.povAutoT -= dt;
+      if (st.povAutoT <= 0) {
+        st.povAutoT = rnd(3.6, 5.8);
+        povOwnerAct();
+      }
+    }
+  }
   if (!skyVisible()) return;
+  if (!SKY.held) {
+    SKY.walkT += dt;
+    var range = st.whoOnly === 'sky' ? st.W * 0.24 : st.W * 0.12;
+    SKY.walkX = Math.sin(SKY.walkT * 0.92) * range;
+    SKY.dustT -= dt;
+    if (SKY.dustT <= 0) {
+      SKY.dustT = rnd(0.42, 0.68);
+      var GW = skyGeom();
+      fxDust(GW.ox, GW.gy, 1);
+    }
+  }
   var G = skyGeom(); var S = G.S;
-  // 하트 반짝이는 따뜻한 품
+  // 하트 반짝이는 따뜻한 품 (바닥에 내려놓았을 땐 가끔 하트만)
   SKY.heartT -= dt;
   if (SKY.heartT <= 0) {
-    SKY.heartT = rnd(0.55, 1.0);
+    SKY.heartT = SKY.held ? rnd(0.55, 1.0) : rnd(1.4, 2.2);
     fxAdd({ kind: 'heart', x: G.ox + rnd(-0.55, 0.55) * S, y: G.oy - rnd(0.45, 1.05) * S, vx: rnd(-14, 14), vy: rnd(-46, -22), g: 8, maxLife: rnd(0.9, 1.4), size: rnd(9, 16), col: pick(['#ff5d95', '#ff86b3', '#ff4f7a']), rot: rnd(-0.3, 0.3), vr: rnd(-1.4, 1.4) });
   }
   SKY.sparkT -= dt;
@@ -3989,6 +4111,33 @@ function drawSky(ctx) {
   var cx = G.ox, oy = G.oy;
   var ex = curSkyExpr(); var photo = skyPhoto(ex);
   var G0 = { ox: cx, oy: oy, S: G.S, h: SH };
+  if (!SKY.held) {
+    // 바닥 걷기: 바닥 그림자 + 아장아장 갸우뚱 통통
+    var hop = Math.abs(Math.sin(SKY.walkT * 7.2)) * 0.045 * SH;
+    var waddle = Math.sin(SKY.walkT * 7.2) * 0.085;
+    ctx.save();
+    var shg = ctx.createRadialGradient(cx, oy - 2, 2, cx, oy - 2, SH * 0.34);
+    shg.addColorStop(0, 'rgba(35,25,50,0.32)');
+    shg.addColorStop(1, 'rgba(35,25,50,0)');
+    ctx.fillStyle = shg;
+    ctx.beginPath(); ctx.ellipse(cx, oy - 2, SH * 0.34, SH * 0.095, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+    if (photo) {
+      ctx.save();
+      ctx.translate(cx, oy - hop);
+      if (Math.abs(SKY.squash) > 0.005) ctx.scale(1 + SKY.squash * 0.16, 1 - SKY.squash * 0.18);
+      ctx.rotate(waddle);
+      ctx.drawImage(photo.img, -PW / 2, -SH, PW, SH);
+      ctx.restore();
+      SKY_DRAWN.key = photo.key; SKY_DRAWN.count++;
+    } else {
+      ctx.fillStyle = '#bfe6ff';
+      ctx.beginPath(); ctx.ellipse(cx, oy - 0.42 * SH - hop, SH * 0.3, SH * 0.4, 0, 0, TAU); ctx.fill();
+      SKY_DRAWN.count++;
+    }
+    SKY_DRAWN.x = cx; SKY_DRAWN.y = oy; SKY_DRAWN.h = SH; SKY_DRAWN.w = PW; SKY_DRAWN.S = G.S;
+    return G0;
+  }
   // 따뜻한 품 빛무리 (뒤편 후광)
   ctx.save();
   var glow = ctx.createRadialGradient(cx, oy - 0.38 * SH, SH * 0.08, cx, oy - 0.38 * SH, SH * 0.92);
@@ -4046,6 +4195,264 @@ function drawSky(ctx) {
   return G0;
 }
 
+/* =====================================================================
+   🐧 '구가가 되보기' 1인칭 변신 시점 모드
+   ===================================================================== */
+function setBecomeGugu(val) {
+  val = !!val;
+  if (st.povGugu === val) return;
+  st.povGugu = val;
+  if (DOM.becomeGuguBtn) {
+    DOM.becomeGuguBtn.classList.toggle('sel', val);
+    DOM.becomeGuguBtn.setAttribute('aria-pressed', val ? 'true' : 'false');
+  }
+  if (DOM.actBecomeGugu) DOM.actBecomeGugu.classList.toggle('sel', val);
+  if (DOM.povBar) DOM.povBar.classList.toggle('hidden', !val);
+  if (DOM.povPad) DOM.povPad.classList.toggle('hidden', !val);
+  if (val) {
+    st.povWaddle = 0; st.povWaddleT = 0.4; st.povFlapT = 0.6; st.povHandT = 0;
+    st.povX = 0; st.povZ = 0; st.povTx = 0; st.povTz = 0; st.povMoveX = 0; st.povMoveZ = 0;
+    st.povAct = null; st.povActT = 0; st.povAutoT = 2.0; st.povCryT = 0;
+    playSfx('sparkle', 0.65);
+    gugaVoice('gugu', 1.15);
+    say('구구가가!! 🐧✨', { dur: 2.0 });
+    toast('🤏 내가 작아져서 책상 위에 올려졌어요! 책상을 터치해서 걸어 다녀 봐요~');
+  } else {
+    st.povAct = null; st.povActT = 0; st.povCryT = 0;
+    playSfx('pop', 0.4);
+    toast('👀 원래 시점으로 돌아왔어요!');
+  }
+}
+function toggleBecomeGugu() { setBecomeGugu(!st.povGugu); }
+function povWalkTo(x, y) {
+  if (!st.povGugu) return;
+  var nx = clamp((x / st.W - 0.5) * 3.0, -1.6, 1.6);
+  var nz = clamp((0.68 - y / st.H) * 3.2, -1.3, 1.3);
+  st.povTx = nx; st.povTz = nz;
+  st.povWaddle = nx >= (st.povX || 0) ? 1 : -1;
+  st.povWaddleT = 0.35;
+  fxDust(x, clamp(y, st.H * 0.46, st.H * 0.88), 2);
+}
+function povMoveDir(dx, dz) {
+  if (!st.povGugu) return;
+  st.povMoveX = dx || 0;
+  st.povMoveZ = dz || 0;
+  if (dx || dz) {
+    st.povTx = clamp((st.povX || 0) + (dx || 0) * 0.45, -1.6, 1.6);
+    st.povTz = clamp((st.povZ || 0) + (dz || 0) * 0.45, -1.3, 1.3);
+    st.povWaddle = (dx || 0) >= 0 ? 1 : -1;
+    st.povWaddleT = 0.35;
+    playSfx('pop', 0.35);
+  }
+}
+function povOwnerAct(forceKind) {
+  if (!st.povGugu) return;
+  var kind = forceKind || pick(['slap', 'pet', 'slap', 'tease']);
+  st.povAct = kind;
+  if (kind === 'pet') {
+    st.povActDur = 1.65; st.povActT = 1.65; st.povFlapT = 0.8;
+    playSfx('sparkle', 0.55);
+    gugaVoice('gu', 1.38);
+    say(pick(['구가~ 💕', '구구~ ✨']), { dur: 1.7 });
+    fxHearts(st.W * 0.5, st.H * 0.36, 6);
+    fxSparkles(st.W * 0.5, st.H * 0.34, 8);
+    addHappy(2);
+    toast('🤗 엄청 큰 주인님이 거대 손가락으로 살살 쓰다듬어 줬어요!');
+  } else if (kind === 'slap') {
+    st.povActDur = 1.05; st.povActT = 1.05; st.povCryT = 1.4; st.povFlapT = 0.9;
+    st.shakeT = 0.36; st.shakeAmp = 16;
+    playSfx('slap', 0.8);
+    gugaVoice('cry', 1.2);
+    say(pick(['구가… 😢', '구… 흑… 😢']), { dur: 1.8 });
+    fxStars(st.W * 0.5, st.H * 0.42, 9);
+    toast('👆💥 엄청 큰 주인님이 손가락으로 날 톡! 때렸어요!');
+  } else {
+    st.povActDur = 1.55; st.povActT = 1.55; st.povWaddle = pick([-1, 1]); st.povWaddleT = 0.9; st.povFlapT = 1.0;
+    playSfx('pop', 0.6);
+    gugaVoice('guga', 1.42);
+    say(pick(['구구?! 😵', '구구가!! 🐾']), { dur: 1.7 });
+    fxSparkles(st.W * 0.5, st.H * 0.45, 7);
+    toast('🤏 거대 주인님 손가락이 콕콕 간지럽히고 장난쳐요!');
+  }
+}
+function povStep(dir) {
+  if (!st.povGugu) return;
+  st.povTx = clamp((st.povTx || 0) + dir * 0.35, -1.1, 1.1);
+  st.povWaddle = dir;
+  st.povWaddleT = 0.45;
+  st.povFlapT = 0.45;
+  playSfx('pop', 0.4);
+  fxDust(st.W * (dir < 0 ? 0.34 : 0.66), st.H * 0.84, 2);
+}
+function povSpeak(kind) {
+  if (!st.povGugu) return;
+  st.povFlapT = 0.65;
+  if (kind === 'guga') {
+    gugaVoice('guga', 1.28);
+    say(pick(['구가! 🐧', '구가~ 💕']), { dur: 1.8 });
+  } else {
+    gugaVoice('gugu', 1.05);
+    say(pick(['구구가가!! ✨', '구구가가~ 🩵']), { dur: 2.0 });
+  }
+  fxHearts(st.W * 0.5, st.H * 0.72, 4);
+  addHappy(1);
+  if (gugaVisible()) { setGugaExpr('happy', 1.4); GU.squash = 0.2; GU.squashV = 0; }
+  if (skyVisible()) { setSkyExpr('happy', 1.4); SKY.squash = 0.2; SKY.squashV = 0; }
+}
+function drawPovGugu(ctx) {
+  var W = st.W, H = st.H;
+  var px = st.povX || 0, pz = st.povZ || 0;
+  var camShiftX = -px * W * 0.24;
+  var camZoom = 1 + pz * 0.16;
+  var deskY = H * (0.47 - pz * 0.05);
+  var wad = st.povWaddleT > 0 ? Math.sin(st.t * 22) * 0.045 * (st.povWaddle || 1) : Math.sin(st.t * 2.2) * 0.008;
+  var flap = st.povFlapT > 0 ? Math.sin(st.t * 24) * 0.22 : Math.sin(st.t * 3.1) * 0.04;
+
+  // 1) 내가 작아져서 올려진 거대한 방 + 엄청 큰 주인님 배경
+  ctx.save();
+  var bgGrad = ctx.createLinearGradient(0, 0, 0, deskY);
+  bgGrad.addColorStop(0, '#c7d9f0');
+  bgGrad.addColorStop(1, '#f4e8dc');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, deskY + 2);
+
+  // 저 위쪽을 꽉 채우며 나를 내려다보는 엄청 거대한 주인님 (어깨 + 머리 + 거대한 눈!)
+  var ox = W * 0.5 + camShiftX * 0.35;
+  var oy = deskY * 0.56;
+  ctx.save();
+  ctx.translate(ox, oy);
+  ctx.fillStyle = '#8b9dc3';
+  ctx.beginPath(); ctx.ellipse(0, H * 0.24, W * 0.62, H * 0.28, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ffe1cf';
+  ctx.beginPath(); ctx.ellipse(0, -H * 0.05, W * 0.34, H * 0.21, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#332b38';
+  ctx.beginPath(); ctx.ellipse(0, -H * 0.17, W * 0.36, H * 0.13, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#241e29';
+  ctx.beginPath(); ctx.ellipse(-W * 0.12, -H * 0.05, W * 0.036, H * 0.022, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(W * 0.12, -H * 0.05, W * 0.036, H * 0.022, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(-W * 0.11, -H * 0.056, W * 0.012, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(W * 0.13, -H * 0.056, W * 0.012, 0, TAU); ctx.fill();
+  ctx.strokeStyle = '#c46f6a'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(0, H * 0.01, W * 0.08, 0.2, Math.PI - 0.2); ctx.stroke();
+  ctx.restore();
+
+  // 2) 내가 올려져 있는 거대한 원목 책상 상판 + 거대한 책상 소품들
+  var deskGrad = ctx.createLinearGradient(0, deskY, 0, H);
+  deskGrad.addColorStop(0, '#c89b6d');
+  deskGrad.addColorStop(0.35, '#dba978');
+  deskGrad.addColorStop(1, '#b68352');
+  ctx.fillStyle = deskGrad;
+  ctx.fillRect(0, deskY, W, H - deskY);
+  ctx.strokeStyle = 'rgba(110,65,30,0.18)'; ctx.lineWidth = 2;
+  for (var gi = -4; gi <= 4; gi++) {
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5 + gi * W * 0.14 + camShiftX * 0.5, deskY);
+    ctx.lineTo(W * 0.5 + gi * W * 0.36 * camZoom + camShiftX * 1.4, H);
+    ctx.stroke();
+  }
+  var mx = W * 0.16 + camShiftX * 0.85, my = deskY + H * 0.06;
+  ctx.fillStyle = '#f8f9fc';
+  ctx.strokeStyle = 'rgba(80,90,110,0.3)'; ctx.lineWidth = 3;
+  rr(ctx, mx - W * 0.13 * camZoom, my - H * 0.15 * camZoom, W * 0.26 * camZoom, H * 0.18 * camZoom, 18); ctx.fill(); ctx.stroke();
+  var ex = W * 0.82 + camShiftX * 0.95, ey = deskY + H * 0.12;
+  ctx.save(); ctx.translate(ex, ey); ctx.rotate(-0.28);
+  ctx.fillStyle = '#ffd159';
+  rr(ctx, -W * 0.03 * camZoom, -H * 0.14 * camZoom, W * 0.06 * camZoom, H * 0.22 * camZoom, 8); ctx.fill();
+  ctx.fillStyle = '#ff8fab';
+  rr(ctx, -W * 0.03 * camZoom, -H * 0.17 * camZoom, W * 0.06 * camZoom, H * 0.035 * camZoom, 6); ctx.fill();
+  ctx.restore();
+
+  if (Math.hypot((st.povTx || 0) - px, (st.povTz || 0) - pz) > 0.04) {
+    var txS = W * 0.5 + ((st.povTx || 0) - px) * W * 0.35;
+    var tyS = clamp(H * 0.68 - (st.povTz || 0) * H * 0.18, deskY + 24, H * 0.86);
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(txS, tyS, 18, 8, 0, 0, TAU); ctx.stroke();
+  }
+  ctx.restore();
+
+  // 3) 거대 주인님 손가락 (날 톡! 때리기 / 살살 쓰다듬기 / 간지럽히기)
+  if (st.povAct && st.povActT > 0) {
+    var prog = 1 - (st.povActT / (st.povActDur || 1));
+    var ease = Math.sin(Math.min(1, prog) * Math.PI);
+    ctx.save();
+    if (st.povAct === 'slap') {
+      var hitK = prog < 0.35 ? (prog / 0.35) : Math.max(0, 1 - (prog - 0.35) / 0.65);
+      var fx = W * (0.64 - 0.14 * hitK);
+      var fy = H * (-0.08 + 0.52 * hitK);
+      ctx.translate(fx, fy); ctx.rotate(-0.22);
+      var fg = ctx.createLinearGradient(0, -H * 0.35, 0, H * 0.15);
+      fg.addColorStop(0, '#f3bfa8'); fg.addColorStop(1, '#ffe4d6');
+      ctx.fillStyle = fg;
+      ctx.strokeStyle = 'rgba(185,95,80,0.55)'; ctx.lineWidth = 3.5;
+      rr(ctx, -W * 0.085, -H * 0.36, W * 0.17, H * 0.48, W * 0.085); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,244,240,0.88)';
+      rr(ctx, -W * 0.052, H * 0.02, W * 0.104, H * 0.075, 16); ctx.fill();
+      if (prog > 0.22 && prog < 0.65) {
+        ctx.strokeStyle = 'rgba(255,75,115,0.85)'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(0, H * 0.09, W * (0.12 + (prog - 0.22) * 0.45), 0, TAU); ctx.stroke();
+      }
+    } else if (st.povAct === 'pet') {
+      var hy = H * (0.04 + 0.26 * ease) + Math.sin(st.t * 10) * 6;
+      var hx = W * 0.5 + Math.sin(st.t * 8) * W * 0.06;
+      ctx.translate(hx, hy);
+      ctx.fillStyle = '#ffe0cf';
+      ctx.strokeStyle = 'rgba(180,100,80,0.45)'; ctx.lineWidth = 3;
+      rr(ctx, -W * 0.14, -H * 0.26, W * 0.28, H * 0.36, W * 0.14); ctx.fill(); ctx.stroke();
+    } else {
+      for (var ts = -1; ts <= 1; ts += 2) {
+        ctx.save();
+        ctx.translate(W * 0.5 + ts * W * (0.48 - 0.22 * ease), H * 0.44 + Math.sin(st.t * 18) * 10 * ts);
+        ctx.rotate(ts * 0.35);
+        ctx.fillStyle = '#ffe0cf';
+        ctx.strokeStyle = 'rgba(180,100,80,0.45)'; ctx.lineWidth = 3;
+        rr(ctx, -W * 0.07, -H * 0.22, W * 0.14, H * 0.32, W * 0.07); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+  if (st.povCryT > 0) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(140,200,255,' + (0.16 * Math.min(1, st.povCryT)).toFixed(2) + ')';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.translate(W * 0.5, H);
+  ctx.rotate(wad);
+  for (var s = -1; s <= 1; s += 2) {
+    ctx.save();
+    ctx.translate(s * W * 0.44, -H * 0.11);
+    ctx.rotate(s * (-0.35 + flap));
+    var wg = ctx.createLinearGradient(0, -H * 0.14, 0, H * 0.08);
+    wg.addColorStop(0, '#4f566b');
+    wg.addColorStop(0.6, '#383e50');
+    wg.addColorStop(1, '#272b38');
+    ctx.fillStyle = wg;
+    ctx.beginPath();
+    ctx.ellipse(-s * W * 0.06, 0, W * 0.17, H * 0.095, s * 0.25, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  }
+  var bg = ctx.createLinearGradient(0, -H * 0.14, 0, -H * 0.02);
+  bg.addColorStop(0, '#ffe169');
+  bg.addColorStop(1, '#f49d1a');
+  ctx.fillStyle = bg;
+  ctx.beginPath();
+  ctx.moveTo(-W * 0.085, -H * 0.02);
+  ctx.quadraticCurveTo(0, -H * 0.145, W * 0.085, -H * 0.02);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(180,95,0,0.35)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+}
+
 
 /* ===== care.js ===== */
 /* =====================================================================
@@ -4073,14 +4480,17 @@ function refreshCareBtns() {
   var ps = GU.prone ? ['⬆️', '일으키기'] : ['⬇️', '엎드려!'];
   var as = GU.inArms ? ['⬇️', '구가 내려놓기'] : ['🤗', '구가도 안기'];
   var ks = SKY.on ? ['🩵', '구구가 쓰다듬기'] : ['🩵', '구구가 입양'];
+  var sw = (!SKY.on || SKY.held) ? ['🐾', '구구가 걷기'] : ['🤗', '구구가 안기'];
   setBtnIconLabel(DOM.btnWalkLeash, ls[0], ls[1]);
   setBtnIconLabel(DOM.btnWalkProne, ps[0], ps[1]);
   setBtnIconLabel(DOM.btnWalkArms, as[0], as[1]);
   setBtnIconLabel(DOM.btnAdopt, ks[0], ks[1]);
   setBtnIconLabel(DOM.btnWalkAdopt, ks[0], ks[1]);
+  setBtnIconLabel(DOM.btnWalkSkyWalk, sw[0], sw[1]);
   if (DOM.actLeash) { DOM.actLeash.textContent = ls[0] + ' ' + ls[1]; DOM.actLeash.classList.toggle('sel', !!GU.leash); }
   if (DOM.actProne) { DOM.actProne.textContent = ps[0] + ' ' + ps[1]; DOM.actProne.classList.toggle('sel', !!GU.prone); }
   if (DOM.actArms) { DOM.actArms.textContent = as[0] + ' ' + as[1]; DOM.actArms.classList.toggle('sel', !!GU.inArms); }
+  if (DOM.actSkyWalk) { DOM.actSkyWalk.textContent = sw[0] + ' ' + sw[1]; DOM.actSkyWalk.classList.toggle('sel', !!(SKY.on && !SKY.held)); }
 }
 
 /* ---------- 💗 구가만 / 🩵 구구가만 모드 ---------- */
@@ -7012,7 +7422,8 @@ function drawSchool(ctx) {
 function walkGuideText() {
   var t = '🌳 구가가 목줄 차고 아장아장~ 리드줄을 끌어당기거나 ⬇️ 엎드려! · 🩵 구구가 입양!';
   if (discrimActive()) t = '💔 구가는 목줄 차고 걸어가고… 🩵 하늘색 막내는 품에 쏙! 🤗 구가도 안기로 달래 주자~';
-  else if (SKY.on && skyVisible()) t = '🩵 하늘색 막내를 품에 안고 산책 중! 구가도 쓰다듬어 주자~';
+  else if (SKY.on && !SKY.held && skyVisible()) t = '🐾 하늘색 구구가도 바닥에서 아장아장 걸어 다녀요! 🤗 구구가 안기로 다시 안을 수 있어요~';
+  else if (SKY.on && skyVisible()) t = '🩵 하늘색 막내를 품에 안고 산책 중! 🐾 구구가 걷기로 바닥에 내려놓을 수 있어요~';
   else if (GU.inArms) t = '🤗 구가를 품에 쏙 안았어요! 이제 구가도 예뻐해~';
   else if (GU.prone) t = '⬇️ 구가가 엎드려 있어요… 다시 누르면 일어나요!';
   return t;
@@ -7311,6 +7722,10 @@ function onMove(e) {
     if (st.drag) st.drag.moved = (st.drag.moved || 0) + Math.hypot(dx, dy);
     return;
   }
+  if (mode === 'povwalk') {
+    povWalkTo(p.x, p.y);
+    return;
+  }
   if (mode === 'gest' && GEST) {
     var g = GEST;
     var tx = p.x - g.sx, ty = p.y - g.sy;
@@ -7586,6 +8001,7 @@ function drawFrame() {
     if (P.eduHammerT > 0) drawEduHammer(ctx);
   }
   if (skyVisible()) drawSky(ctx);
+  if (st.povGugu) drawPovGugu(ctx);
   drawFX(ctx);
   ctx.restore();
   if (st.fade > 0.002) {
@@ -7671,10 +8087,35 @@ function boot() {
   DOM.btnWalkProne.addEventListener('click', function () { unlockAudio(); toggleProne(); });
   DOM.btnWalkArms.addEventListener('click', function () { unlockAudio(); toggleGugaArms(); });
   DOM.btnWalkAdopt.addEventListener('click', function () { unlockAudio(); onAdoptBtn(); });
+  if (DOM.btnWalkSkyWalk) DOM.btnWalkSkyWalk.addEventListener('click', function () { unlockAudio(); toggleSkyHeld(); });
   DOM.btnWalkHome.addEventListener('click', function () { unlockAudio(); if (st.scene === 'walk' && !st.pending) { st.ptr.down = false; st.ptr.mode = null; st.drag = null; GU.leashPull = 0; st.greet = ''; goScene('living'); } });
   DOM.actLeash.addEventListener('click', function () { closeSheet(); unlockAudio(); toggleLeash(); });
   DOM.actProne.addEventListener('click', function () { closeSheet(); unlockAudio(); toggleProne(); });
   DOM.actArms.addEventListener('click', function () { closeSheet(); unlockAudio(); toggleGugaArms(); });
+  if (DOM.actSkyWalk) DOM.actSkyWalk.addEventListener('click', function () { closeSheet(); unlockAudio(); toggleSkyHeld(); });
+  if (DOM.becomeGuguBtn) DOM.becomeGuguBtn.addEventListener('click', function () { unlockAudio(); toggleBecomeGugu(); });
+  if (DOM.actBecomeGugu) DOM.actBecomeGugu.addEventListener('click', function () { closeSheet(); unlockAudio(); toggleBecomeGugu(); });
+  if (DOM.povLeft) DOM.povLeft.addEventListener('click', function () { unlockAudio(); povStep(-1); });
+  if (DOM.povRight) DOM.povRight.addEventListener('click', function () { unlockAudio(); povStep(1); });
+  if (DOM.povGuga) DOM.povGuga.addEventListener('click', function () { unlockAudio(); povSpeak('guga'); });
+  if (DOM.povGugugaga) DOM.povGugugaga.addEventListener('click', function () { unlockAudio(); povSpeak('gugugaga'); });
+  if (DOM.povOwner) DOM.povOwner.addEventListener('click', function () { unlockAudio(); povOwnerAct(); });
+  if (DOM.povExit) DOM.povExit.addEventListener('click', function () { unlockAudio(); setBecomeGugu(false); });
+  var povDirs = ['povNW', 'povN', 'povNE', 'povW', 'povC', 'povE', 'povSW', 'povS', 'povSE'];
+  for (var pdi = 0; pdi < povDirs.length; pdi++) {
+    (function (id) {
+      var btn = DOM[id];
+      if (!btn) return;
+      var dx = parseInt(btn.getAttribute('data-dx') || '0', 10);
+      var dz = parseInt(btn.getAttribute('data-dz') || '0', 10);
+      var start = function (e) { e.preventDefault(); unlockAudio(); if (!dx && !dz) { st.povTx = 0; st.povTz = 0; povMoveDir(0, 0); } else { povMoveDir(dx, dz); } };
+      var stop = function () { st.povMoveX = 0; st.povMoveZ = 0; };
+      btn.addEventListener('pointerdown', start);
+      btn.addEventListener('pointerup', stop);
+      btn.addEventListener('pointercancel', stop);
+      btn.addEventListener('pointerleave', stop);
+    })(povDirs[pdi]);
+  }
   DOM.homeBtn.addEventListener('click', function () {
     unlockAudio();
     if (st.scene === 'bath') { stopLoops(); st.ptr.down = false; st.ptr.mode = null; st.bath.tool = null; }
