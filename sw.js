@@ -5,7 +5,7 @@
  * - 정적 에셋: stale-while-revalidate (캐시 먼저 응답 후 백그라운드 갱신)
  * - 외부 origin 요청: 건드리지 않음
  */
-const CACHE = 'gugugaga-life-v3';
+const CACHE = 'gugugaga-life-v4';
 const SCOPE = self.registration.scope;
 const CORE = [
   SCOPE,

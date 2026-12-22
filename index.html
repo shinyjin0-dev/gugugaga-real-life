@@ -26,7 +26,10 @@
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1b1622;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;color:var(--ink);}
 #app{position:fixed;inset:0;overflow:hidden;}
 #stageWrap{position:absolute;inset:0;}
-#stage{width:100%;height:100%;display:block;touch-action:none;}
+#stage{position:relative;z-index:1;width:100%;height:100%;display:block;touch-action:none;}
+#arVideo,#arPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:0;background:#0d1018;}
+#arVideo.on,#arPhoto.on{display:block;}
+#arVideo.mirror{transform:scaleX(-1);}
 .hidden{display:none !important;}
 button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding:0;}
 
@@ -159,6 +162,23 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
 .expr-opt.sel{background:#ffe0ee;outline:2px solid #ff7ea8;}
 #becomeGuguBtn{height:44px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(40,20,60,.16);font-family:'Jua',sans-serif;font-size:11.5px;color:#3d2f4e;white-space:nowrap;border:1.5px solid #ffd5ea;}
 #becomeGuguBtn.sel{background:linear-gradient(180deg,#5b6680,#3a4258);color:#fff;border-color:#2c3345;}
+@media (max-width:360px){#arBar{gap:3px;padding:4px 4px;}.ar-btn{font-size:10.2px;padding:0 3px;letter-spacing:-.5px;}.ar-btn.mini{flex:0 0 40px;}}
+#arBtn{height:44px;padding:0 10px;border-radius:999px;background:var(--paper);box-shadow:var(--shadow);font-family:'Jua',sans-serif;font-size:12.5px;color:#0f86a0;white-space:nowrap;line-height:1;display:flex;align-items:center;justify-content:center;gap:3px;transition:transform .1s, background .2s, color .2s;}
+#arBtn.sel{background:linear-gradient(180deg,#8fe9ff,#2fb4d6);color:#fff;}
+#arBtn:active{transform:scale(.94);}
+#arBar{position:absolute;left:8px;right:8px;bottom:calc(var(--safe-b) + 10px);z-index:12;display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 6px;border-radius:20px;background:rgba(16,24,38,.72);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.34);}
+#arBar.hidden{display:none !important;}
+.ar-btn{flex:1 1 auto;min-width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.94);color:#1e2b3c;font-family:'Jua',sans-serif;font-size:11.5px;white-space:nowrap;padding:0 5px;display:flex;align-items:center;justify-content:center;gap:2px;box-shadow:0 3px 0 rgba(0,0,0,.2);letter-spacing:-.3px;}
+.ar-btn:active{transform:translateY(2px);box-shadow:none;}
+.ar-btn.photo{background:linear-gradient(180deg,#ff9ec4,#f2518f);color:#fff;}
+.ar-btn.off{background:linear-gradient(180deg,#ffb1a8,#e85a4a);color:#fff;}
+.ar-btn.mini{flex:0 0 44px;font-size:15px;}
+#arMsg{position:absolute;left:10px;right:10px;bottom:calc(var(--safe-b) + 66px);z-index:12;background:rgba(16,24,38,.88);backdrop-filter:blur(10px);color:#eef8ff;border-radius:18px;padding:11px 12px 12px;box-shadow:0 10px 26px rgba(0,0,0,.35);text-align:center;}
+#arMsg.hidden{display:none !important;}
+#arMsgTxt{font-size:12.5px;line-height:1.42;font-weight:600;word-break:keep-all;}
+#arMsgPhotoBtn{margin-top:9px;width:100%;height:46px;border-radius:14px;background:linear-gradient(180deg,#ff9ec4,#f2518f);color:#fff;font-family:'Jua',sans-serif;font-size:15.5px;box-shadow:0 4px 0 #c53a70;}
+#arMsgPhotoBtn:active{transform:translateY(2px);box-shadow:none;}
+.ar-file{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;}
 #povBar{position:absolute;left:50%;bottom:calc(var(--safe-b) + 18px);transform:translateX(-50%);z-index:26;display:flex;gap:4px;padding:7px 8px;border-radius:999px;background:rgba(34,38,54,.86);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.32);max-width:96%;}
 #povBar.hidden{display:none !important;}
 .pov-btn{height:44px;padding:0 8px;border-radius:999px;background:#fff;color:#2b2434;font-family:'Jua',sans-serif;font-size:11.5px;white-space:nowrap;box-shadow:0 3px 0 #d9d0e8;}
@@ -173,12 +193,17 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
 </head>
 <body>
 <div id="app">
-  <div id="stageWrap"><canvas id="stage"></canvas></div>
+  <div id="stageWrap">
+    <video id="arVideo" playsinline autoplay muted></video>
+    <img id="arPhoto" alt="">
+    <canvas id="stage"></canvas>
+  </div>
 
   <div id="hud">
     <div id="hudTop">
       <button id="soundBtn" aria-label="소리 켜기/끄기">🔊</button>
       <div id="scenePill">🏠 거실</div>
+      <button id="arBtn" aria-label="카메라 AR 실제 장소 배경" aria-pressed="false">📸 카메라</button>
       <button id="homeBtn" class="hidden" aria-label="거실로 돌아가기">🏠</button>
     </div>
     <div id="hudBottom">
@@ -301,6 +326,20 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
     <button class="expr-opt" id="exprAngry"><span>😠</span>심술</button>
   </div>
 
+  <div id="arBar" class="hidden" role="toolbar" aria-label="카메라 AR 조작">
+    <button id="arScanBtn" class="ar-btn" aria-label="장소 다시 스캔">🔍 스캔</button>
+    <button id="arPhotoBtn" class="ar-btn photo" aria-label="사진 배경 찍기 또는 고르기">📸 사진 배경</button>
+    <button id="arFlipBtn" class="ar-btn" aria-label="앞면·뒷면 카메라 전환">🔄 전환</button>
+    <button id="arUpBtn" class="ar-btn mini" aria-label="구구가가 위로 올리기">⬆️</button>
+    <button id="arDownBtn" class="ar-btn mini" aria-label="구구가가 아래로 내리기">⬇️</button>
+    <button id="arOffBtn" class="ar-btn off" aria-label="카메라 AR 끄기">✖ 끄기</button>
+  </div>
+  <div id="arMsg" class="hidden" role="status" aria-live="polite">
+    <div id="arMsgTxt"></div>
+    <button id="arMsgPhotoBtn" aria-label="사진 찍기 또는 고르기">📸 사진 찍기 / 고르기</button>
+  </div>
+  <input type="file" id="arFile" accept="image/*" capture="environment" class="ar-file">
+
   <div id="hint"><span id="hintTxt"></span></div>
   <div id="toast"></div>
   <button id="eduBtn" aria-label="구구가가 참교육">🔨 구구가가 참교육</button>
@@ -373,7 +412,8 @@ var DOM = {};
     'hudTop', 'hudBottom', 'gugaOnlyBtn', 'skyOnlyBtn', 'becomeGuguBtn', 'btnWalk', 'btnAdopt', 'walkDock', 'btnWalkLeash', 'btnWalkProne', 'btnWalkArms', 'btnWalkAdopt', 'btnWalkSkyWalk', 'btnWalkHome', 'walkGuide', 'walkGuideTxt',
     'actLeash', 'actProne', 'actArms', 'actSkyWalk', 'actBecomeGugu',
     'povBar', 'povLeft', 'povGuga', 'povGugugaga', 'povOwner', 'povRight', 'povExit',
-    'povPad', 'povNW', 'povN', 'povNE', 'povW', 'povC', 'povE', 'povSW', 'povS', 'povSE'];
+    'povPad', 'povNW', 'povN', 'povNE', 'povW', 'povC', 'povE', 'povSW', 'povS', 'povSE',
+    'arVideo', 'arPhoto', 'arBtn', 'arBar', 'arScanBtn', 'arPhotoBtn', 'arFlipBtn', 'arUpBtn', 'arDownBtn', 'arOffBtn', 'arMsg', 'arMsgTxt', 'arMsgPhotoBtn', 'arFile'];
   for (var i = 0; i < ids.length; i++) DOM[ids[i]] = document.getElementById(ids[i]);
 })();
 var CTX = DOM.stage.getContext('2d');
@@ -1074,8 +1114,9 @@ function pengFx() {
   var a = (P.onBed && st.scene === 'bedroom') ? PENG_ANCHOR.bedOn : PENG_ANCHOR[st.scene];
   var m = bgMap(a.bx, a.by);
   var wk = P.walkY || 0;
+  var agf = (typeof arGf === 'function') ? arGf() : 0; // 📸 카메라 AR 바닥 높이 보정
   var S = a.bh * m.s / 1.16 * (1 + (P.walkS || 0));
-  return { ox: m.x + P.off.x, oy: m.y + P.off.y + wk, gy: m.y + wk, gx: m.x, S: S, sc: m.s, m: m };
+  return { ox: m.x + P.off.x, oy: m.y + P.off.y + wk + agf, gy: m.y + wk + agf, gx: m.x, S: S, sc: m.s, m: m };
 }
 function pProj(x, y, z, grp, F) {
   var v = pengXf(x, y, z, grp);
@@ -1980,6 +2021,8 @@ function drawPenguinPhoto(ctx, F, photo, ex) {
 function drawPenguin(ctx, F) {
   if (!pengVisible()) return;
   var S = F.S;
+  var arBg = (typeof arBackdropOn === 'function') && arBackdropOn();
+  if (!arBg) {
   var airH = Math.max(0, F.gy - F.oy);
   var shrink = clamp(1 - airH / (S * 2.2), 0.4, 1);
   var lieK = smooth(clamp(P.lieAnim, 0, 1));
@@ -1990,6 +2033,7 @@ function drawPenguin(ctx, F) {
   sg.addColorStop(1, 'rgba(26,18,36,0)');
   ctx.fillStyle = sg;
   ctx.beginPath(); ctx.ellipse(F.ox, F.gy + S * 0.02, shRx, shRy, 0, 0, TAU); ctx.fill();
+  }
 
   // ★ 실제 사진 속 구구가가(투명 WebP)가 로드됐으면 실사 스프라이트로! (미로드 시 아래 Canvas 2D 폴백)
   var ex0 = curExpr();
@@ -2811,11 +2855,12 @@ function gugaFx() {
   if (!a) a = GUGA_ANCHOR.living;
   var m = bgMap(a.bx, a.by);
   var S = a.bh * m.s / 1.16;
-  var ox = m.x + GU.off.x, oy = m.y + GU.off.y;
+  var agf = (typeof arGf === 'function') ? arGf() : 0; // 📸 카메라 AR 바닥 높이 보정
+  var ox = m.x + GU.off.x, oy = m.y + GU.off.y + agf;
   if (gugaWalkK()) ox += Math.sin((GU.walkT || 0) * 1.9) * 0.17 * S;
   var ak = smooth(clamp(GU.armsAnim || 0, 0, 1));
   if (ak > 0.001) oy -= 0.42 * S * ak;
-  return { ox: ox, oy: oy, gy: m.y, gx: m.x, S: S, sc: m.s, m: m };
+  return { ox: ox, oy: oy, gy: m.y + agf, gx: m.x, S: S, sc: m.s, m: m };
 }
 function gugaLieGeom(S) {
   var lieK = smooth(clamp(GU.lieAnim, 0, 1));
@@ -3588,7 +3633,8 @@ function drawGuga(ctx) {
   var S = GF.S;
   var showCage = GU.inCage || GU.cageOpenT > 0;
   if (showCage) drawOldIronCage(ctx, GF, 'back');
-  // 바닥 그림자
+  // 바닥 그림자 (카메라 AR 모드에선 AR 접지 그림자 레이어가 대신 그린다)
+  if (!((typeof arBackdropOn === 'function') && arBackdropOn())) {
   var airH = Math.max(0, GF.gy - GF.oy);
   var shrink = clamp(1 - airH / (S * 2.2), 0.4, 1);
   var lieK = smooth(clamp(GU.lieAnim, 0, 1));
@@ -3600,6 +3646,7 @@ function drawGuga(ctx) {
   sg.addColorStop(1, 'rgba(26,18,36,0)');
   ctx.fillStyle = sg;
   ctx.beginPath(); ctx.ellipse(GF.ox, GF.gy + S * 0.02, shRx, shRy, 0, 0, TAU); ctx.fill();
+  }
   var ex = curGugaExpr();
   var photo = gugaPhoto(ex);
   if (photo) gugaDrawSprite(ctx, GF, photo, ex);
@@ -3895,8 +3942,9 @@ function skyGeom() {
     var gm = bgMap(ga.bx, ga.by);
     var baseX = st.whoOnly === 'sky' ? st.W * 0.5 : st.W * 0.74;
     var ox = clamp(baseX + (SKY.walkX || 0), st.W * 0.16, st.W * 0.86);
-    var oy = gm.y + 0.03 * SH;
-    return { ox: ox, oy: oy, S: S, h: SH, w: SH * (482 / 720), k: m.s, gx: ox, gy: gm.y };
+    var agf = (typeof arGf === 'function') ? arGf() : 0; // 📸 카메라 AR 바닥 높이 보정
+    var oy = gm.y + 0.03 * SH + agf;
+    return { ox: ox, oy: oy, S: S, h: SH, w: SH * (482 / 720), k: m.s, gx: ox, gy: gm.y + agf };
   }
   var cx = st.W * 0.5 + Math.sin(st.t * 1.05) * 0.02 * st.W;
   var oy2 = st.H * 0.425 + Math.sin(st.t * 2.2) * 0.02 * S;
@@ -4115,6 +4163,7 @@ function drawSky(ctx) {
     // 바닥 걷기: 바닥 그림자 + 아장아장 갸우뚱 통통
     var hop = Math.abs(Math.sin(SKY.walkT * 7.2)) * 0.045 * SH;
     var waddle = Math.sin(SKY.walkT * 7.2) * 0.085;
+    if (!((typeof arBackdropOn === 'function') && arBackdropOn())) {
     ctx.save();
     var shg = ctx.createRadialGradient(cx, oy - 2, 2, cx, oy - 2, SH * 0.34);
     shg.addColorStop(0, 'rgba(35,25,50,0.32)');
@@ -4122,6 +4171,7 @@ function drawSky(ctx) {
     ctx.fillStyle = shg;
     ctx.beginPath(); ctx.ellipse(cx, oy - 2, SH * 0.34, SH * 0.095, 0, 0, TAU); ctx.fill();
     ctx.restore();
+    }
     if (photo) {
       ctx.save();
       ctx.translate(cx, oy - hop);
@@ -7490,6 +7540,412 @@ function drawWalk(ctx) {
 }
 
 
+/* ===== ar.js ===== */
+/* =====================================================================
+   📸 카메라 AR · 실제 장소 배경 — 진짜 장소를 스캔해서 구구가가 키우기
+   (실시간 카메라 + 사진 배경 + 스캔 오버레이 + 바닥 높이 맞추기)
+   ===================================================================== */
+var AR = {
+  active: false,
+  mode: 'none',            // 'none' | 'video' | 'photo'
+  facing: 'environment',   // 'environment' | 'user'
+  stream: null,
+  token: 0,
+  scanT: 0,
+  scanDur: 1.8,
+  scanning: false,
+  gf: 0,                   // 바닥 높이 보정(px) — 실시간/사진 바닥에 맞춰 위아래로
+  photoImg: null,
+  photoSrc: '',
+  photoUrl: '',
+  msgKind: '',             // '' | 'blocked'
+  lastError: ''
+};
+var AR_GF_STEP = 26, AR_GF_MAX = 190;
+var AR_BLOCKED_MSG = '피클 안에서는 실시간 카메라가 막혀 있어요! 아래 📸 사진 찍기 버튼으로 장소를 찍거나, 설치한 크롬 웹앱에서 실시간 AR을 써 보세요!';
+
+/* AR 모드일 때만 바닥 높이 보정값을 돌려준다 (평소엔 0 → 기존 동작 그대로) */
+function arGf() { return AR.active ? (AR.gf || 0) : 0; }
+/* 캔버스 뒤에 실제 장소(카메라 영상 또는 사진)가 깔려 있는지 */
+function arBackdropOn() {
+  return !!(AR.active && ((AR.mode === 'video' && AR.stream && DOM.arVideo) || (AR.mode === 'photo' && AR.photoImg)));
+}
+
+/* ---------- 상태 메시지 카드 ---------- */
+function arSetMsg(kind) {
+  AR.msgKind = kind || '';
+  if (!DOM.arMsg || !DOM.arMsgTxt) return;
+  if (!kind) { DOM.arMsg.classList.add('hidden'); return; }
+  DOM.arMsgTxt.textContent = AR_BLOCKED_MSG;
+  DOM.arMsg.classList.remove('hidden');
+}
+function arHideMsg() { arSetMsg(''); }
+
+/* ---------- 카메라 스트림 정리 ---------- */
+function arStopStream(s) {
+  if (!s) return;
+  try {
+    var ts = (s.getTracks ? s.getTracks() : []) || [];
+    for (var i = 0; i < ts.length; i++) { try { ts[i].stop(); } catch (e) {} }
+  } catch (e) {}
+  if (AR.stream === s) AR.stream = null;
+}
+function arStopTracks() {
+  if (AR.stream) arStopStream(AR.stream);
+  AR.stream = null;
+  if (DOM.arVideo) {
+    try { if (DOM.arVideo.pause) DOM.arVideo.pause(); } catch (e) {}
+    try { DOM.arVideo.srcObject = null; } catch (e) {}
+    DOM.arVideo.classList.remove('on');
+  }
+}
+
+/* ---------- 스캔 시작 ---------- */
+function arBeginScan() {
+  AR.scanDur = AR.scanDur || 1.8;
+  AR.scanT = AR.scanDur;
+  AR.scanning = true;
+}
+function updateAR(dt) {
+  if (!AR.active) return;
+  if (AR.scanning) {
+    AR.scanT -= dt;
+    if (AR.scanT <= 0) {
+      AR.scanT = 0;
+      AR.scanning = false;
+      AR.gf = 0; // 스캔이 바닥을 찾으면 높이를 기본 위치로 맞춘다
+      toast('바닥을 찾았어요! 여기 올려놨어요 ✨');
+      playSfx('sparkle', 0.45);
+    }
+  }
+}
+
+/* ---------- 실시간 카메라 ---------- */
+function arCamSuccess(stream, facing, myTok) {
+  if (myTok !== undefined && myTok !== AR.token) { arStopStream(stream); return; }
+  if (!stream || typeof stream.getTracks !== 'function') { arCamFailed('bad-stream', myTok); return; }
+  AR.stream = stream;
+  AR.mode = 'video';
+  AR.active = true;
+  AR.lastError = '';
+  AR.facing = facing === 'user' ? 'user' : 'environment';
+  arHideMsg();
+  if (DOM.arPhoto) DOM.arPhoto.classList.remove('on');
+  if (DOM.arVideo) {
+    try { DOM.arVideo.srcObject = stream; } catch (e) {}
+    try {
+      var pp = DOM.arVideo.play ? DOM.arVideo.play() : null;
+      if (pp && pp.catch) pp.catch(function () {});
+    } catch (e) {}
+    DOM.arVideo.classList.toggle('mirror', AR.facing === 'user');
+    DOM.arVideo.classList.add('on');
+  }
+  arBeginScan();
+  toast('📸 카메라 AR 시작! 장소를 스캔할게요');
+}
+function arCamFailed(err, myTok) {
+  if (myTok !== undefined && myTok !== AR.token) return;
+  AR.lastError = String((err && (err.name || err.code)) || err || 'error');
+  if (AR.stream) arStopStream(AR.stream);
+  AR.stream = null;
+  if (DOM.arVideo) {
+    try { DOM.arVideo.srcObject = null; } catch (e) {}
+    DOM.arVideo.classList.remove('on');
+  }
+  if (!AR.active) return;
+  if (AR.photoImg) {
+    // 사진 배경이 이미 있으면 그대로 유지
+    AR.mode = 'photo';
+    if (DOM.arPhoto) DOM.arPhoto.classList.add('on');
+    arHideMsg();
+    return;
+  }
+  AR.mode = 'none';
+  arSetMsg('blocked');
+}
+function arStartCamera(facing) {
+  facing = facing === 'user' ? 'user' : 'environment';
+  AR.facing = facing;
+  var myTok = ++AR.token;
+  arStopTracks();
+  var md = null;
+  try { md = (typeof navigator !== 'undefined' && navigator.mediaDevices) ? navigator.mediaDevices : null; } catch (e) { md = null; }
+  if (!md || typeof md.getUserMedia !== 'function') { arCamFailed('unsupported', myTok); return false; }
+  var constraints = { video: { facingMode: { ideal: facing } }, audio: false };
+  var p = null;
+  try { p = md.getUserMedia(constraints); } catch (err) { arCamFailed(err, myTok); return false; }
+  if (!p) { arCamFailed('empty', myTok); return false; }
+  if (typeof p.then === 'function') {
+    p.then(function (stream) { arCamSuccess(stream, facing, myTok); },
+           function (err) { arCamFailed(err, myTok); });
+  } else if (typeof p.getTracks === 'function') {
+    arCamSuccess(p, facing, myTok);
+  } else {
+    arCamFailed('bad-stream', myTok);
+  }
+  return true;
+}
+
+/* ---------- 사진 배경 (Pickle WebView · 카메라 막힘 대비) ---------- */
+function arRevokePhotoUrl() {
+  if (AR.photoUrl && typeof URL !== 'undefined' && URL.revokeObjectURL) {
+    try { URL.revokeObjectURL(AR.photoUrl); } catch (e) {}
+  }
+  AR.photoUrl = '';
+}
+function setARPhoto(src) {
+  if (!src) return false;
+  AR.photoSrc = String(src);
+  AR.photoImg = DOM.arPhoto || null;
+  if (DOM.arPhoto) {
+    DOM.arPhoto.src = AR.photoSrc;
+    DOM.arPhoto.classList.add('on');
+  }
+  AR.active = true;
+  if (DOM.arBtn) { DOM.arBtn.classList.add('sel'); DOM.arBtn.setAttribute('aria-pressed', 'true'); }
+  if (DOM.arBar) DOM.arBar.classList.remove('hidden');
+  arStopTracks();
+  AR.mode = 'photo';
+  arHideMsg();
+  arBeginScan();
+  toast('📸 실제 장소 사진을 배경으로 올렸어요!');
+  return true;
+}
+function arUsePhotoFile(file) {
+  if (!file) return false;
+  var url = '';
+  try {
+    if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') url = URL.createObjectURL(file);
+  } catch (e) { url = ''; }
+  if (!url) {
+    try {
+      if (typeof FileReader !== 'undefined') {
+        var fr = new FileReader();
+        fr.onload = function () { arRevokePhotoUrl(); setARPhoto(String(fr.result || '')); };
+        fr.readAsDataURL(file);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  arRevokePhotoUrl();
+  AR.photoUrl = url;
+  return setARPhoto(url);
+}
+function arOnFileChange(e) {
+  var inp = (e && e.target) || DOM.arFile;
+  var f = inp && inp.files && inp.files[0];
+  if (!f) return;
+  arUsePhotoFile(f);
+  try { inp.value = ''; } catch (err) {}
+}
+function arPickPhoto() {
+  if (!DOM.arFile) { toast('사진을 고를 수 없어요!'); return; }
+  try { DOM.arFile.value = ''; } catch (e) {}
+  try { DOM.arFile.click(); } catch (e) {}
+}
+function arClearPhoto() {
+  AR.photoImg = null;
+  AR.photoSrc = '';
+  if (DOM.arPhoto) {
+    DOM.arPhoto.classList.remove('on');
+    try { DOM.arPhoto.removeAttribute('src'); } catch (e) {}
+    try { DOM.arPhoto.src = ''; } catch (e) {}
+  }
+  arRevokePhotoUrl();
+}
+
+/* ---------- 모드 켜기 / 끄기 / 조작 ---------- */
+function arEnter() {
+  if (AR.active) return;
+  AR.active = true;
+  AR.gf = 0;
+  AR.token++;
+  if (DOM.arBtn) { DOM.arBtn.classList.add('sel'); DOM.arBtn.setAttribute('aria-pressed', 'true'); }
+  if (DOM.arBar) DOM.arBar.classList.remove('hidden');
+  if (st.hintT > 0) { st.hintT = 0; DOM.hint.classList.remove('show'); }
+  closeSheet();
+  arHideMsg();
+  arStartCamera(AR.facing);
+}
+function arExit() {
+  AR.active = false;
+  AR.token++;
+  arStopTracks();
+  arClearPhoto();
+  AR.mode = 'none';
+  AR.gf = 0;
+  AR.scanning = false;
+  AR.scanT = 0;
+  AR.lastError = '';
+  arHideMsg();
+  if (DOM.arBtn) { DOM.arBtn.classList.remove('sel'); DOM.arBtn.setAttribute('aria-pressed', 'false'); }
+  if (DOM.arBar) DOM.arBar.classList.add('hidden');
+  toast('📷 카메라 AR를 껐어요! 원래 방으로 돌아왔어요');
+}
+function toggleAR() {
+  if (AR.active) arExit(); else arEnter();
+}
+function arRescan() {
+  if (!AR.active) { arEnter(); return; }
+  if (AR.mode === 'none') arSetMsg('blocked');
+  AR.gf = 0;
+  arBeginScan();
+  toast('🔍 장소를 다시 스캔할게요...');
+}
+function arFlipCamera() {
+  if (!AR.active) return;
+  if (AR.mode === 'video' && AR.stream) {
+    var next = AR.facing === 'environment' ? 'user' : 'environment';
+    arStartCamera(next);
+    toast(next === 'user' ? '🤳 앞면 카메라로 바꿨어요!' : '📷 뒷면 카메라로 바꿨어요!');
+    return;
+  }
+  if (AR.mode === 'photo') {
+    // 사진 배경일 때: 실시간 카메라를 다시 켜 볼 수 있으면 켠다
+    arStartCamera(AR.facing);
+    if (AR.mode === 'photo') toast('📷 여기선 실시간 카메라가 안 열려서 사진 배경을 그대로 둘게요!');
+    return;
+  }
+  toast('🔄 실시간 카메라가 켜져 있을 때만 앞뒤를 바꿀 수 있어요!');
+}
+function arShiftGround(dy) {
+  if (!AR.active) return AR.gf;
+  var prev = AR.gf || 0;
+  AR.gf = clamp(prev + dy, -AR_GF_MAX, AR_GF_MAX);
+  if (AR.gf !== prev) {
+    if (dy < 0) toast('⬆️ 구구가가를 위로 올렸어요!');
+    else toast('⬇️ 구구가가를 아래로 내렸어요!');
+  }
+  return AR.gf;
+}
+
+/* ---------- AR 접지 그림자 — 진짜 바닥·책상 위에 딛고 선 느낌 ---------- */
+function arGroundShadow(ctx, x, y, rx, ry, alpha) {
+  if (!(rx > 1 && ry > 0.5)) return;
+  ctx.save();
+  var g = ctx.createRadialGradient(x, y, rx * 0.05, x, y, rx);
+  g.addColorStop(0, 'rgba(12,14,24,' + alpha.toFixed(3) + ')');
+  g.addColorStop(0.55, 'rgba(12,14,24,' + (alpha * 0.5).toFixed(3) + ')');
+  g.addColorStop(1, 'rgba(12,14,24,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, TAU); ctx.fill();
+  // 바닥에 닿는 진한 콘택트 코어
+  ctx.fillStyle = 'rgba(10,12,22,' + (alpha * 0.7).toFixed(3) + ')';
+  ctx.beginPath(); ctx.ellipse(x, y, rx * 0.5, ry * 0.6, 0, 0, TAU); ctx.fill();
+  // 살짝 밝은 반사 테두리 (바닥 재질에 반사되는 느낌)
+  ctx.strokeStyle = 'rgba(255,255,255,' + (alpha * 0.28).toFixed(3) + ')';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.ellipse(x, y + ry * 0.12, rx * 0.78, ry * 0.7, 0, 0.15, Math.PI - 0.15); ctx.stroke();
+  ctx.restore();
+}
+function drawARContactShadows(ctx) {
+  if (!arBackdropOn()) return;
+  var F = pengFx();
+  if (pengVisible()) {
+    var airH = Math.max(0, F.gy - F.oy);
+    var shrink = clamp(1 - airH / (F.S * 2.0), 0.35, 1);
+    var lieK = smooth(clamp(P.lieAnim || 0, 0, 1));
+    arGroundShadow(ctx, F.ox, F.gy + F.S * 0.02, F.S * (0.46 + 0.24 * lieK) * shrink, F.S * (0.115 - 0.015 * lieK) * shrink, 0.34 * shrink);
+  }
+  if (gugaVisible()) {
+    var GF = gugaFx();
+    var airG = Math.max(0, GF.gy - GF.oy);
+    var shrinkG = clamp(1 - airG / (GF.S * 2.0), 0.35, 1);
+    var lieG = smooth(clamp(GU.lieAnim || 0, 0, 1));
+    var pkS = smooth(clamp(GU.proneAnim || 0, 0, 1));
+    arGroundShadow(ctx, GF.ox, GF.gy + GF.S * 0.02, GF.S * (0.46 + 0.26 * lieG + 0.26 * pkS) * shrinkG, GF.S * (0.12 - 0.02 * lieG + 0.05 * pkS) * shrinkG, 0.30 * shrinkG);
+  }
+  if (skyVisible() && !SKY.held) {
+    var SG = skyGeom();
+    arGroundShadow(ctx, SG.ox, SG.gy + 2, SG.h * 0.36, SG.h * 0.10, 0.30);
+  }
+}
+
+/* ---------- AR 스캔 오버레이 (청록/흰색 레티클 · 스캔라인 · 점 그리드) ---------- */
+function drawARScanOverlay(ctx) {
+  if (!AR.active || !AR.scanning) return;
+  var W = st.W, H = st.H;
+  if (!(W > 0 && H > 0)) return;
+  var p = 1 - clamp(AR.scanT / (AR.scanDur || 1.8), 0, 1);
+  var F = pengFx();
+  var cx = clamp(F.gx, W * 0.36, W * 0.64);
+  var gy = clamp(F.gy, H * 0.5, H * 0.88);
+  var rx = Math.min(W * 0.42, F.S * 1.08);
+  var ry = rx * 0.30;
+  var fadeIn = clamp(p / 0.12, 0, 1);
+  var fadeOut = clamp((1 - p) / 0.12, 0, 1);
+  var a = Math.min(fadeIn, fadeOut);
+  if (a <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = a;
+  var bx0 = cx - rx, bx1 = cx + rx, by0 = gy - ry, by1 = gy + ry * 1.35;
+  // 1) 바닥 점 그리드 (원근감)
+  var rows = 5, cols = 9;
+  for (var r = 0; r < rows; r++) {
+    var v = (r + 1) / rows;
+    var yy = by0 + (by1 - by0) * (0.62 + 0.38 * v);
+    var spreadR = rx * (0.5 + 0.52 * v);
+    for (var c = 0; c < cols; c++) {
+      var u = ((c + 0.5) / cols) * 2 - 1;
+      var xx = cx + u * spreadR;
+      var near = Math.max(0, 1 - Math.abs(v - p) * 1.6);
+      var dotA = 0.16 + 0.44 * near;
+      ctx.fillStyle = 'rgba(150,245,255,' + dotA.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(xx, yy, 1.25 + (r % 2) * 0.35, 0, TAU); ctx.fill();
+    }
+  }
+  // 2) 타원형 AR 레티클
+  var grow = 0.86 + 0.14 * easeOut(p);
+  ctx.strokeStyle = 'rgba(120,240,255,0.92)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(cx, gy + ry * 0.18, rx * grow, ry * grow, 0, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([6, 8]);
+  ctx.beginPath(); ctx.ellipse(cx, gy + ry * 0.18, rx * 0.62 * grow, ry * 0.62 * grow, 0, 0, TAU); ctx.stroke();
+  ctx.setLineDash([]);
+  // 3) 네 모서리 브래킷 (흰색)
+  var br = Math.min(W * 0.07, 26);
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(bx0, by0 + br); ctx.lineTo(bx0, by0); ctx.lineTo(bx0 + br, by0);
+  ctx.moveTo(bx1 - br, by0); ctx.lineTo(bx1, by0); ctx.lineTo(bx1, by0 + br);
+  ctx.moveTo(bx0, by1 - br); ctx.lineTo(bx0, by1); ctx.lineTo(bx0 + br, by1);
+  ctx.moveTo(bx1 - br, by1); ctx.lineTo(bx1, by1); ctx.lineTo(bx1, by1 - br);
+  ctx.stroke();
+  // 4) 수평 스캔라인 (위 → 아래)
+  var sy = by0 + (by1 - by0) * p;
+  var grin = ctx.createLinearGradient(bx0, 0, bx1, 0);
+  grin.addColorStop(0, 'rgba(120,240,255,0)');
+  grin.addColorStop(0.2, 'rgba(120,240,255,0.85)');
+  grin.addColorStop(0.5, 'rgba(255,255,255,0.98)');
+  grin.addColorStop(0.8, 'rgba(120,240,255,0.85)');
+  grin.addColorStop(1, 'rgba(120,240,255,0)');
+  ctx.strokeStyle = grin; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(bx0, sy); ctx.lineTo(bx1, sy); ctx.stroke();
+  var band = ctx.createLinearGradient(0, sy - 20, 0, sy + 10);
+  band.addColorStop(0, 'rgba(120,240,255,0)');
+  band.addColorStop(0.65, 'rgba(120,240,255,0.22)');
+  band.addColorStop(1, 'rgba(120,240,255,0)');
+  ctx.fillStyle = band;
+  ctx.fillRect(bx0, sy - 20, bx1 - bx0, 30);
+  // 5) 상단 라벨 pill
+  var pct = Math.round(p * 100);
+  var label = '🔍 장소 스캔 중... ' + pct + '%';
+  ctx.font = '700 14px Jua, Pretendard, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  var tw = 0;
+  try { tw = ctx.measureText(label).width + 28; } catch (e) { tw = label.length * 9 + 28; }
+  var tx = W / 2, ty = Math.min(H * 0.45, Math.max(238, H * 0.30));
+  ctx.fillStyle = 'rgba(12,24,38,0.62)';
+  rr(ctx, tx - tw / 2, ty - 17, tw, 34, 17); ctx.fill();
+  ctx.fillStyle = '#eaffff';
+  ctx.fillText(label, tx, ty + 1);
+  ctx.restore();
+}
+
+
 /* ===== ui.js ===== */
 /* =====================================================================
    입력 처리(포인터) · 버튼 · 렌더 루프 · 부팅
@@ -7960,6 +8416,8 @@ function resize() {
 
 /* ---------- 배경 ---------- */
 function drawBackground(ctx) {
+  // 📸 카메라 AR: 캔버스를 투명하게 두어 뒤의 카메라 영상·사진 배경이 보이게 한다
+  if (typeof arBackdropOn === 'function' && arBackdropOn()) return;
   var k = st.scene;
   var im = IMG[k];
   var m = bgMap(0, 0);
@@ -7989,6 +8447,7 @@ function drawFrame() {
     ctx.translate(rnd(-1, 1) * k, rnd(-1, 1) * k);
   }
   drawBackground(ctx);
+  if (typeof arBackdropOn === 'function' && arBackdropOn()) drawARContactShadows(ctx);
   if (st.scene === 'living') drawLiving(ctx);
   else if (st.scene === 'bath') drawBath(ctx);
   else if (st.scene === 'mart') drawMart(ctx);
@@ -8003,6 +8462,7 @@ function drawFrame() {
   if (skyVisible()) drawSky(ctx);
   if (st.povGugu) drawPovGugu(ctx);
   drawFX(ctx);
+  if (typeof AR !== 'undefined' && AR.active && AR.scanning) drawARScanOverlay(ctx);
   ctx.restore();
   if (st.fade > 0.002) {
     ctx.fillStyle = 'rgba(255,248,252,' + clamp(st.fade, 0, 1) + ')';
@@ -8024,6 +8484,7 @@ function update(dt) {
   }
   if (st.toastT > 0) { st.toastT -= dt; if (st.toastT <= 0) DOM.toast.classList.remove('show'); }
   if (st.hintT > 0) { st.hintT -= dt; if (st.hintT <= 0) DOM.hint.classList.remove('show'); }
+  if (typeof updateAR === 'function') updateAR(dt);
   if (st.shakeT > 0) st.shakeT = Math.max(0, st.shakeT - dt);
   if (st.ptr.down && st.ptr.mode === 'gest' && GEST && GEST.mode === 'pending' && !P.air) {
     if (performance.now() - GEST.t0 > 380 && st.ptr.moved < 16) beginLift();
@@ -8192,6 +8653,29 @@ function boot() {
   }
   DOM.btnGoHome.addEventListener('click', function () { unlockAudio(); leaveMart(); });
 
+  // 📸 카메라 AR · 실제 장소 배경
+  if (DOM.arBtn) DOM.arBtn.addEventListener('click', function () { unlockAudio(); toggleAR(); });
+  if (DOM.arScanBtn) DOM.arScanBtn.addEventListener('click', function () { unlockAudio(); arRescan(); });
+  if (DOM.arPhotoBtn) DOM.arPhotoBtn.addEventListener('click', function () { arPickPhoto(); });
+  if (DOM.arMsgPhotoBtn) DOM.arMsgPhotoBtn.addEventListener('click', function () { arPickPhoto(); });
+  if (DOM.arFlipBtn) DOM.arFlipBtn.addEventListener('click', function () { unlockAudio(); arFlipCamera(); });
+  if (DOM.arUpBtn) DOM.arUpBtn.addEventListener('click', function () { arShiftGround(-AR_GF_STEP); });
+  if (DOM.arDownBtn) DOM.arDownBtn.addEventListener('click', function () { arShiftGround(AR_GF_STEP); });
+  if (DOM.arOffBtn) DOM.arOffBtn.addEventListener('click', function () { unlockAudio(); arExit(); });
+  if (DOM.arFile) DOM.arFile.addEventListener('change', arOnFileChange);
+  if (DOM.arPhoto) {
+    DOM.arPhoto.onload = function () { if (AR.active && AR.mode === 'photo') AR.photoImg = DOM.arPhoto; };
+    DOM.arPhoto.onerror = function () {
+      if (AR.mode === 'photo') {
+        AR.photoImg = null; AR.mode = 'none';
+        if (DOM.arPhoto) DOM.arPhoto.classList.remove('on');
+        arRevokePhotoUrl();
+        arSetMsg('blocked');
+        toast('🖼️ 사진을 불러오지 못했어요! 다시 골라 주세요');
+      }
+    };
+  }
+
   DOM.stage.addEventListener('pointerdown', onDown);
   DOM.stage.addEventListener('pointermove', onMove);
   DOM.stage.addEventListener('pointerup', onUp);
@@ -8237,7 +8721,14 @@ window.__gugu = {
   bedBlanketEdge: bedBlanketEdge, blanketGrabHit: blanketGrabHit, putOnBed: putOnBed, getOffBed: getOffBed, sleepOnBed: sleepOnBed,
   bedFallAsleep: bedFallAsleep, bedWake: bedWake, toggleBlanket: toggleBlanket, onBedTap: onBedTap, updateBedGuide: updateBedGuide,
   bedHeadHit: bedHeadHit, petOnBed: petOnBed,
-  initBedroom: initBedroom, drawBedroom: drawBedroom, drawBedBlanket: drawBedBlanket
+  initBedroom: initBedroom, drawBedroom: drawBedroom, drawBedBlanket: drawBedBlanket,
+  AR: AR, AR_GF_STEP: AR_GF_STEP, AR_GF_MAX: AR_GF_MAX, AR_BLOCKED_MSG: AR_BLOCKED_MSG,
+  arGf: arGf, arBackdropOn: arBackdropOn, arSetMsg: arSetMsg, arHideMsg: arHideMsg,
+  arStopStream: arStopStream, arStopTracks: arStopTracks, arBeginScan: arBeginScan, updateAR: updateAR,
+  arStartCamera: arStartCamera, arCamSuccess: arCamSuccess, arCamFailed: arCamFailed,
+  setARPhoto: setARPhoto, arUsePhotoFile: arUsePhotoFile, arOnFileChange: arOnFileChange, arPickPhoto: arPickPhoto, arClearPhoto: arClearPhoto, arRevokePhotoUrl: arRevokePhotoUrl,
+  arEnter: arEnter, arExit: arExit, toggleAR: toggleAR, arRescan: arRescan, arFlipCamera: arFlipCamera, arShiftGround: arShiftGround,
+  arGroundShadow: arGroundShadow, drawARContactShadows: drawARContactShadows, drawARScanOverlay: drawARScanOverlay
 };
 
 boot();
