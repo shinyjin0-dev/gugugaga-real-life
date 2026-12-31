@@ -222,11 +222,14 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
 #arBackdrop:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%,rgba(255,255,255,.30),rgba(255,255,255,0) 62%);}
 #legacyUI.hidden{display:none !important;}
 #stageWrap{z-index:1;}
-#topBar{position:absolute;left:12px;right:12px;top:calc(var(--safe-t) + 10px);z-index:30;display:flex;gap:10px;justify-content:center;pointer-events:none;}
-#topBar button{pointer-events:auto;flex:1 1 0;max-width:190px;height:56px;border-radius:19px;font-family:'Jua',sans-serif;font-size:19.5px;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 6px 16px rgba(30,20,50,.24), inset 0 -3px 0 rgba(0,0,0,.10);transition:transform .08s;}
+#topBar{position:absolute;left:12px;right:12px;top:calc(var(--safe-t) + 10px);z-index:30;display:flex;gap:8px;justify-content:center;pointer-events:none;}
+#topBar button{pointer-events:auto;flex:1 1 0;max-width:176px;height:56px;border-radius:19px;font-family:'Jua',sans-serif;font-size:17.5px;letter-spacing:-.3px;display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 6px 16px rgba(30,20,50,.24), inset 0 -3px 0 rgba(0,0,0,.10);transition:transform .08s;}
 #topBar button:active{transform:translateY(2px) scale(.98);}
 #tbFeed{background:linear-gradient(180deg,#fff6dd,#ffcf75);color:#744607;}
 #tbPlay{background:linear-gradient(180deg,#ffe3ef,#ff9cc4);color:#872152;}
+#tbWard{background:linear-gradient(180deg,#e8f7ff,#a9dcff);color:#1b5a86;}
+@media (max-width:380px){#topBar{gap:5px;left:8px;right:8px;}#topBar button{font-size:14.6px;gap:2px;letter-spacing:-.6px;height:54px;border-radius:17px;}}
+@media (max-width:330px){#topBar button{font-size:13px;}}
 #heartMini{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--safe-t) + 72px);z-index:30;display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.80);backdrop-filter:blur(6px);border-radius:999px;padding:4px 10px 4px 8px;font-size:12px;box-shadow:0 3px 10px rgba(30,20,50,.16);pointer-events:none;}
 #heartMiniBar{width:66px;height:7px;border-radius:99px;background:#f3dbe6;overflow:hidden;}
 #heartMiniFill{display:block;height:100%;width:70%;background:linear-gradient(90deg,#ff9ac0,#ff5d95);border-radius:99px;transition:width .25s;}
@@ -254,6 +257,7 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
 .more-btn{height:48px;border-radius:15px;font-family:'Jua',sans-serif;font-size:13.5px;color:#3a2a4a;background:#fff;box-shadow:0 3px 0 #e9d9ef, 0 4px 12px rgba(60,30,90,.10);display:flex;align-items:center;justify-content:center;gap:5px;padding:0 6px;white-space:nowrap;letter-spacing:-.3px;}
 .more-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #e9d9ef;}
 .more-btn.on{background:#ffe0ee;outline:2px solid #ff7ea8;}
+#moreNote{margin:8px 4px 0;font-family:'Jua',sans-serif;font-size:11.5px;line-height:1.35;color:#7a6a86;text-align:center;word-break:keep-all;}
 #petCap.curious{border-color:#bfe6ff;color:#1c6f9e;box-shadow:0 8px 20px rgba(60,160,230,.3);}
 #petCap.curious:after{border-right-color:#bfe6ff;border-bottom-color:#bfe6ff;}
 #petCap.big{font-size:22px;padding:9px 18px;}
@@ -277,6 +281,23 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
 #foodCamHint{flex:1 1 auto;min-width:0;font-family:'Jua',sans-serif;font-size:11.5px;line-height:1.3;color:#7a5a34;word-break:keep-all;}
 .food-item.grabbed{opacity:.24;box-shadow:inset 0 0 0 2px #ffcf8a;}
 .food-item.grabbed img{filter:grayscale(.2) drop-shadow(0 0 0 transparent);}
+#wardTray{position:absolute;left:10px;right:10px;bottom:calc(var(--safe-b) + 10px);z-index:32;background:rgba(245,250,255,.97);border-radius:24px;padding:8px 10px 10px;box-shadow:0 12px 34px rgba(30,20,50,.34), inset 0 0 0 2px #cde8ff;}
+#wardTray.hidden{display:none !important;}
+#wardTrayHead{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:'Jua',sans-serif;font-size:12.5px;color:#245a84;margin:0 2px 6px;line-height:1.3;}
+#wardTrayHead span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#wardClear{height:44px;min-width:44px;padding:0 10px;border-radius:999px;background:#e4f1ff;color:#1b5a86;font-family:'Jua',sans-serif;font-size:12px;white-space:nowrap;box-shadow:0 2px 0 #bfdcf5;flex:0 0 auto;}
+#wardClear:active{transform:translateY(2px);box-shadow:none;}
+#wardClose{width:44px;height:44px;border-radius:50%;background:#dcebfa;color:#2d5e86;font-size:16px;flex:0 0 44px;box-shadow:0 2px 0 #bfdcf5;}
+#wardRow{display:flex;gap:6px;}
+.ward-item{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:98px;border-radius:16px;background:linear-gradient(180deg,#ffffff,#eef7ff);box-shadow:inset 0 0 0 2px #cfe7fb, 0 4px 10px rgba(30,70,120,.14);padding:4px 2px 6px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;position:relative;transition:transform .1s;}
+.ward-item:active{transform:scale(.97);}
+.ward-item canvas{width:54px;height:54px;pointer-events:none;display:block;}
+.ward-item span{font-family:'Jua',sans-serif;font-size:10.5px;color:#2b587c;white-space:nowrap;line-height:1.15;letter-spacing:-.4px;}
+.ward-item.dragging{position:fixed;z-index:60;width:100px;height:108px;pointer-events:none;box-shadow:0 16px 28px rgba(30,20,50,.38), inset 0 0 0 2px #8fcaf5;transform:rotate(-3deg) scale(1.05);transition:none;}
+.ward-item.dragging canvas{width:72px;height:72px;}
+.ward-item.over{box-shadow:inset 0 0 0 3px #4aa8ef, 0 4px 14px rgba(60,150,240,.4);}
+.ward-item.worn::after{content:'✓';position:absolute;right:5px;top:4px;width:18px;height:18px;border-radius:50%;background:#42b26b;color:#fff;font-size:12px;line-height:18px;text-align:center;font-family:'Jua',sans-serif;}
+@media (max-width:360px){.ward-item canvas{width:46px;height:46px;}.ward-item span{font-size:9.6px;}.ward-item{height:90px;}}
 #guideModal{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(28,20,48,.46);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .2s;}
 #guideModal.show{opacity:1;pointer-events:auto;}
 #guideCard{position:relative;width:min(340px,100%);background:rgba(255,250,253,.97);border-radius:26px;padding:20px 18px 16px;box-shadow:0 18px 44px rgba(20,10,40,.45), inset 0 0 0 2px #ffe1ee;text-align:center;transform:scale(.88) translateY(10px);transition:transform .24s cubic-bezier(.2,.9,.3,1.3);}
@@ -445,10 +466,11 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
 
   </div>
 
-  <!-- ===== PURE AR 미니멀 UI: 위에는 🍚 밥주기 · 🎮 놀아주기 뿐! ===== -->
+  <!-- ===== PURE AR 미니멀 UI: 위에는 🍚 밥주기 · 🎮 놀아주기 · 👗 옷장 ===== -->
   <div id="topBar" role="group" aria-label="메인 메뉴">
     <button id="tbFeed" aria-label="밥주기">🍚 밥주기</button>
     <button id="tbPlay" aria-label="놀아주기">🎮 놀아주기</button>
+    <button id="tbWard" aria-label="옷장">👗 옷장</button>
   </div>
   <div id="heartMini" aria-hidden="true"><span>💗</span><div id="heartMiniBar"><i id="heartMiniFill"></i></div></div>
   <div id="bubble"><span id="bubbleTxt"></span></div>
@@ -475,6 +497,17 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
     </div>
   </div>
 
+  <div id="wardTray" class="hidden" role="group" aria-label="옷장 옷 고르기">
+    <div id="wardTrayHead"><span>👗 구구가가에게 끌어다 입혀요!</span><button id="wardClear" aria-label="옷 다 벗기기">🧹 다 벗기</button><button id="wardClose" aria-label="옷장 닫기">✖</button></div>
+    <div id="wardRow">
+      <div class="ward-item" id="wardItemKinder" data-kind="kinder_hat" role="button" aria-label="유치원 모자"><canvas id="wardIcKinder" width="120" height="120"></canvas><span>유치원 모자</span></div>
+      <div class="ward-item" id="wardItemRain" data-kind="raincoat" role="button" aria-label="비옷"><canvas id="wardIcRain" width="120" height="120"></canvas><span>비옷</span></div>
+      <div class="ward-item" id="wardItemUmb" data-kind="umbrella" role="button" aria-label="우산"><canvas id="wardIcUmb" width="120" height="120"></canvas><span>우산</span></div>
+      <div class="ward-item" id="wardItemPuffer" data-kind="puffer" role="button" aria-label="패딩"><canvas id="wardIcPuffer" width="120" height="120"></canvas><span>패딩</span></div>
+      <div class="ward-item" id="wardItemShirt" data-kind="tshirt" role="button" aria-label="티셔츠"><canvas id="wardIcShirt" width="120" height="120"></canvas><span>티셔츠</span></div>
+    </div>
+  </div>
+
   <div id="moreBackdrop"></div>
   <div id="moreSheet" role="dialog" aria-label="놀아주기">
     <h3>🎮 구구가가랑 놀아보자! <button id="moreClose" aria-label="닫기">✖</button></h3>
@@ -492,6 +525,7 @@ button{font-family:'Jua','Pretendard',sans-serif;border:0;cursor:pointer;padding
       <button id="mGuide" class="more-btn">❓ 가이드 다시 보기</button>
       <button id="mCam" class="more-btn">📷 카메라 다시 연결</button>
     </div>
+    <div id="moreNote">📐 모양·모서리만 감지해요 (정확한 물건 이름은 몰라요)</div>
   </div>
 
   <div id="guideModal" role="dialog" aria-modal="true" aria-label="처음 오신 걸 환영해요">
@@ -597,7 +631,8 @@ var DOM = {};
     'foodTray', 'foodTrayHead', 'foodClose', 'foodRow', 'foodRice', 'foodChips', 'foodRiceImg', 'foodChipsImg', 'foodCamRow', 'foodCamBtn', 'foodCamHint',
     'moreBackdrop', 'moreSheet', 'moreClose', 'moreGrid', 'mChips', 'mPet', 'mBlocks', 'mCream', 'mFlip', 'mSound', 'mHand', 'mSens', 'mMove', 'mCam', 'mUpdate',
     'updModal', 'updCard', 'updTitle', 'updVer', 'updNotes', 'updBtns', 'updLater', 'updNow', 'mGuide',
-    'guideModal', 'guideCard', 'guideSkip', 'guideIcon', 'guideStep', 'guideTitle', 'guideText', 'guideDots', 'guideNext'];
+    'guideModal', 'guideCard', 'guideSkip', 'guideIcon', 'guideStep', 'guideTitle', 'guideText', 'guideDots', 'guideNext',
+    'tbWard', 'wardTray', 'wardTrayHead', 'wardClear', 'wardClose', 'wardRow', 'wardItemKinder', 'wardItemRain', 'wardItemUmb', 'wardItemPuffer', 'wardItemShirt', 'wardIcKinder', 'wardIcRain', 'wardIcUmb', 'wardIcPuffer', 'wardIcShirt', 'moreNote'];
   for (var i = 0; i < ids.length; i++) DOM[ids[i]] = document.getElementById(ids[i]);
 })();
 var CTX = DOM.stage.getContext('2d');
@@ -1155,6 +1190,8 @@ function setScene(name) {
   if (typeof chipsOnScene === 'function') chipsOnScene();
   if (typeof riceOnScene === 'function') riceOnScene();
   if (typeof handOnScene === 'function') handOnScene();
+  if (typeof shapeOnScene === 'function') shapeOnScene();
+  if (typeof arFollowCancel === 'function') arFollowCancel(true);
   resetGugaScene();
   updateSceneUI();
   st.idleSayT = rnd(11, 16);
@@ -1209,7 +1246,7 @@ var P = {
   /* ✋ 손길 반응(볼터치·행복 표정) · 🐧 자율 움직임 · 🧱 블록놀이 */
   petHappyT: 0, petBlush: 0, petBlushT: 0, idleOn: true,
   idle: { on: true, st: 'breathe', t: 0, dur: 1.5, cool: 1.8, tx: 0, dir: 1, step: 0, amp: 0, roll: 0, bob: 0, hop: 0, sit: 0, lean: 0, leanT: 0, leanHold: 0, headTilt: 0, headTiltT: 0, speed: 0, yaw0: 0, dustT: 0, faceFront: false },
-  blk: { on: false, phase: 'none', t: 0, n: 3, side: 1, cool: 10, paused: false, blocks: [], popped: [], lifted: [], landedFlg: [], tidied: [], landed: 0, topple: false, toppled: false, cleared: false, wob: 0, sayT: 0, cols: [], capT: 0, hopSq: false }
+  blk: { on: false, phase: 'none', t: 0, n: 3, side: 1, cool: 10, paused: false, blocks: [], popped: [], lifted: [], landedFlg: [], tidied: [], landed: 0, topple: false, toppled: false, cleared: false, wob: 0, sayT: 0, cols: [], capT: 0, hopSq: false, userStart: false, autoT: 7 }
 };
 var PENG_ANCHOR = {
   living: { bx: 340, by: 1035, bh: 425 },
@@ -2370,6 +2407,7 @@ function drawPenguinPhoto(ctx, F, photo, ex) {
     pengDrawShade(octx, yaw);
     ctx.save();
     if (VW.dir < 0) ctx.scale(-1, 1);   /* 왼쪽으로 돌면 좌우 미러링 */
+    if (typeof drawPenguinOutfitBack === 'function') drawPenguinOutfitBack(ctx, S, PH, PW, yaw);
     var hk = P.headKick;
     if (Math.abs(hk) > 0.005) {
       // 아래 몸통(목선 아래) 먼저, 머리(목선 위)는 목을 축으로 홱
@@ -2385,12 +2423,14 @@ function drawPenguinPhoto(ctx, F, photo, ex) {
     } else {
       ctx.drawImage(off, -PW / 2, -PH, PW, PH);
     }
+    if (typeof drawPenguinOutfitFront === 'function') drawPenguinOutfitFront(ctx, S, PH, PW, yaw);
     ctx.restore();
   } else {
     /* 시점 스프라이트 미로드 시 예전 2.5D(가로 스케일) 폴백 */
     PENG_DRAWN.yaw = yaw; PENG_DRAWN.view = photo.key; PENG_DRAWN.views = [photo.key];
     PENG_DRAWN.mix = {}; PENG_DRAWN.mix[photo.key] = 1;
     ctx.transform(sx, 0, sn * 0.07, 1, 0, 0);
+    if (typeof drawPenguinOutfitBack === 'function') drawPenguinOutfitBack(ctx, S, PH, PW, yaw);
     var hk2 = P.headKick;
     if (Math.abs(hk2) > 0.005) {
       ctx.save();
@@ -2405,6 +2445,7 @@ function drawPenguinPhoto(ctx, F, photo, ex) {
     } else {
       ctx.drawImage(img, -PW / 2, -PH, PW, PH);
     }
+    if (typeof drawPenguinOutfitFront === 'function') drawPenguinOutfitFront(ctx, S, PH, PW, yaw);
   }
   // ✋ 쓰다듬어 주면 볼이 발그레~ (사진 스프라이트 위에 부드럽게)
   if (P.idle && P.idle.st === 'wiggle') drawPengTail(ctx, S);
@@ -2426,12 +2467,13 @@ function drawPenguin(ctx, F) {
   var shrink = clamp(1 - airH / (S * 2.2), 0.4, 1);
   var lieK = smooth(clamp(P.lieAnim, 0, 1));
   var shRx = S * (0.42 + 0.24 * lieK) * shrink, shRy = S * (0.105 - 0.015 * lieK) * shrink;
-  var sg = ctx.createRadialGradient(F.ox, F.gy + S * 0.02, S * 0.03, F.ox, F.gy + S * 0.02, shRx);
+  var gyS = F.gy + ((typeof pengGroundShift === 'function') ? pengGroundShift() : 0);
+  var sg = ctx.createRadialGradient(F.ox, gyS + S * 0.02, S * 0.03, F.ox, gyS + S * 0.02, shRx);
   sg.addColorStop(0, 'rgba(26,18,36,' + (0.4 * shrink) + ')');
   sg.addColorStop(0.6, 'rgba(26,18,36,' + (0.17 * shrink) + ')');
   sg.addColorStop(1, 'rgba(26,18,36,0)');
   ctx.fillStyle = sg;
-  ctx.beginPath(); ctx.ellipse(F.ox, F.gy + S * 0.02, shRx, shRy, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(F.ox, gyS + S * 0.02, shRx, shRy, 0, 0, TAU); ctx.fill();
   }
 
   // ★ 실제 사진 속 구구가가(투명 WebP)가 로드됐으면 실사 스프라이트로! (미로드 시 아래 Canvas 2D 폴백)
@@ -8059,8 +8101,15 @@ var AR = {
   camPending: false,       // getUserMedia 응답을 기다리는 중
   retrying: false,         // 사용자가 '📷 다시 켜기'를 눌러 재시도한 중
   pillDismissed: false,    // 하단 안내 필을 사용자가 × 로 닫음
-  anchorX: 0, anchorY: 0   // 🌍 월드 앵커(화면 px) — 카메라를 돌려도 구구가가가 처음 배치한 땅에 머물도록
+  anchorX: 0, anchorY: 0,  // 🌍 월드 앵커 '목표'(화면 px) — 카메라를 돌려도 구구가가가 처음 배치한 땅에 머물도록
+  dispX: 0, dispY: 0,      // 🌍 월드 앵커 '화면에 그리는 값' — 목표를 부드럽게 따라가서 절대 덜덜 떨리지 않는다
+  jitX: 0, jitY: 0, jitSx: 0, jitSy: 0   // 팬 델타 데드존 적분기 (손떨림·광학 흐름 미세 노이즈 컷)
 };
+var AR_PAN_MIN = 2.4;      // 한 샘플(≈95ms)에서 이만큼(px) 모여야 진짜 카메라 이동으로 인정
+var AR_PAN_MAX = 64;       // 한 샘플이 이보다 큰 점프는 노이즈·정합 실패로 보고 버림
+var AR_PAN_DECAY_HL = 0.30; // 데드존 적분기 반감기(초) — 미세 노이즈가 쌓이지 않게
+var AR_DISP_EASE = 8;      // 표시 앵커 EMA 속도 (≈0.12초에 목표를 따라감)
+var AR_ORIENT_PUSH = false; // 📱 deviceorientation 보조를 앵커에 직접 더하지 않음 (광학 흐름과 이중 계산·센서 떨림 방지)
 var AR_GF_STEP = 26, AR_GF_MAX = 190;
 /* 카메라가 막힌 곳(피클 앱 WebView 등)에서도 화면을 가리지 않는 작은 하단 필 안내 */
 var AR_FALLBACK_MSG = '카메라 없이 기본 모드로 실행 중 · 터치로 쓰다듬고 밥 줘요!';
@@ -8081,8 +8130,8 @@ var AR_ANCHOR_MAXF = 0.42;      /* 좌우 월드 앵커 최대 이동 (화면 �
 var AR_ORIENT = { seen: -1, alpha: null, beta: null, t: 0, pendX: 0, pendY: 0, inited: false };
 
 function arVideoOn() { return !!(typeof AR !== 'undefined' && AR && AR.active && AR.mode === 'video'); }
-function arAnchorX() { return arVideoOn() ? (AR.anchorX || 0) : 0; }
-function arAnchorY() { return arVideoOn() ? (AR.anchorY || 0) : 0; }
+function arAnchorX() { return arVideoOn() ? (AR.dispX || 0) : 0; }
+function arAnchorY() { return arVideoOn() ? (AR.dispY || 0) : 0; }
 function arAnchorBase() {
   var a = (typeof PENG_ANCHOR !== 'undefined' && PENG_ANCHOR.living) ? PENG_ANCHOR.living : { bx: 340, by: 1035, bh: 425 };
   var m = bgMap(a.bx, a.by);
@@ -8091,7 +8140,7 @@ function arAnchorBase() {
 }
 function arAnchorClamp() {
   if (!AR) return;
-  if (!AR.active) { AR.anchorX = 0; AR.anchorY = 0; return; }
+  if (!AR.active) { AR.anchorX = 0; AR.anchorY = 0; AR.dispX = 0; AR.dispY = 0; return; }
   var W = st.W || 390, H = st.H || 844;
   var b = arAnchorBase();
   var mx = W * AR_ANCHOR_MAXF;
@@ -8100,21 +8149,42 @@ function arAnchorClamp() {
   var minY = (H * 0.19 + 1.30 * b.S) - b.my;
   var maxY = (H * 0.94 - 0.04 * b.S) - b.my;
   if (minY > maxY) { minY = 0; maxY = 0; }
-  AR.anchorY = clamp(AR.anchorY || 0, Math.min(minY, 0), Math.max(maxY, 0));
+  var loY = Math.min(minY, 0), hiY = Math.max(maxY, 0);
+  AR.anchorY = clamp(AR.anchorY || 0, loY, hiY);
+  /* 표시값도 같은 범위 안에 */
+  AR.dispX = clamp(AR.dispX || 0, -mx, mx);
+  AR.dispY = clamp(AR.dispY || 0, loY, hiY);
 }
-/* 배경이 화면에서 (dx, dy) px 만큼 흘렀을 때 구구가가도 같은 만큼 따라 이동 */
+/* 배경이 화면에서 (dx, dy) px 만큼 흘렀을 때 구구가가도 같은 만큼 따라 이동
+   ※ 손떨림·광학 흐름 미세 노이즈는 '데드존 적분기'로 걸러낸다 (같은 방향으로 AR_PAN_MIN 이상 모여야 진짜 팬) */
 function arAnchorPan(dx, dy) {
   if (!arVideoOn()) return;
   if (!isFinite(dx) || !isFinite(dy)) return;
-  AR.anchorX = (AR.anchorX || 0) + dx;
-  AR.anchorY = (AR.anchorY || 0) + dy;
+  if (Math.abs(dx) > AR_PAN_MAX || Math.abs(dy) > AR_PAN_MAX) return;
+  if (!dx && !dy) return;
+  var jx = AR.jitX || 0, jy = AR.jitY || 0;
+  /* 방향이 갑자기 반대로 바뀐 작은 델타는 떨림으로 보고 적분기를 비운다 */
+  if (dx && AR.jitSx && (dx > 0) !== (AR.jitSx > 0) && Math.abs(dx) < AR_PAN_MIN) { jx = 0; AR.jitSx = 0; }
+  if (dy && AR.jitSy && (dy > 0) !== (AR.jitSy > 0) && Math.abs(dy) < AR_PAN_MIN) { jy = 0; AR.jitSy = 0; }
+  jx += dx; jy += dy;
+  if (dx) AR.jitSx = dx > 0 ? 1 : -1;
+  if (dy) AR.jitSy = dy > 0 ? 1 : -1;
+  var ax = 0, ay = 0;
+  if (Math.abs(jx) >= AR_PAN_MIN) { ax = jx; jx = 0; }
+  if (Math.abs(jy) >= AR_PAN_MIN) { ay = jy; jy = 0; }
+  AR.jitX = jx; AR.jitY = jy;
+  if (!ax && !ay) return;
+  AR.anchorX = (AR.anchorX || 0) + ax;
+  AR.anchorY = (AR.anchorY || 0) + ay;
   arAnchorClamp();
 }
 function arResetAnchor() {
   AR.anchorX = 0; AR.anchorY = 0;
+  AR.dispX = 0; AR.dispY = 0; AR.jitX = 0; AR.jitY = 0; AR.jitSx = 0; AR.jitSy = 0;
   if (typeof P !== 'undefined' && P) { P.off.x = 0; P.off.y = 0; }
   AR_ORIENT.pendX = 0; AR_ORIENT.pendY = 0;
   if (typeof HAND !== 'undefined' && HAND) { HAND.lastPanT = -9; HAND.blkHitT = 0; }
+  if (typeof arFollowCancel === 'function') arFollowCancel(true);
   arEdgeUpdate();
 }
 /* 가장자리 표시 화살표 (◀ 구구가가 / 구구가가 ▶) */
@@ -8165,13 +8235,15 @@ function arInitOrient() {
          위로 들면(beta↓) 바닥은 아래로 흐름 → 구구가가도 아래(+y) */
       AR_ORIENT.pendX += da * (W / 58);
       AR_ORIENT.pendY += -db * (H / 86);
+      /* 센서 보조는 기본 꺼둠 — 손에 든 폰의 자이로·자기장 노이즈가 앵커를 덜덜 떨게 만든다 */
+      if (!AR_ORIENT_PUSH) { AR_ORIENT.pendX = 0; AR_ORIENT.pendY = 0; }
     }, true);
   } catch (e) {}
 }
 
 /* AR 모드일 때만 바닥 높이 보정값을 돌려준다 (평소엔 0 → 기존 동작 그대로)
    실시간 카메라에서는 월드 앵커 세로 오프셋(anchorY)까지 더한다 */
-function arGf() { return AR.active ? ((AR.gf || 0) + (AR.mode === 'video' ? (AR.anchorY || 0) : 0)) : 0; }
+function arGf() { return AR.active ? ((AR.gf || 0) + (AR.mode === 'video' ? (AR.dispY || 0) : 0)) : 0; }
 /* 캔버스 뒤에 실제 장소(카메라 영상 또는 사진)가 깔려 있는지 */
 function arBackdropOn() {
   return !!(AR.active && ((AR.mode === 'video' && AR.stream && DOM.arVideo) || (AR.mode === 'photo' && AR.photoImg)));
@@ -8225,14 +8297,25 @@ function updateAR(dt) {
   if (!AR.active) { arEdgeUpdate(); return; }
   if (AR.mode === 'video') {
     arAnchorClamp();
+    /* 🌍 표시 앵커를 목표로 부드럽게 EMA — 작은 목표 움직임도 화면에선 미끄러지듯, 절대 덜덜 떨리지 않음 */
+    var kd = Math.min(1, dt * AR_DISP_EASE);
+    AR.dispX = (AR.dispX || 0) + ((AR.anchorX || 0) - (AR.dispX || 0)) * kd;
+    AR.dispY = (AR.dispY || 0) + ((AR.anchorY || 0) - (AR.dispY || 0)) * kd;
+    if (Math.abs((AR.anchorX || 0) - AR.dispX) < 0.04) AR.dispX = AR.anchorX || 0;
+    if (Math.abs((AR.anchorY || 0) - AR.dispY) < 0.04) AR.dispY = AR.anchorY || 0;
+    /* 데드존 적분기 미세 잔량은 서서히 식힌다 (노이즈 누적 방지) */
+    var kj = Math.pow(0.5, dt / AR_PAN_DECAY_HL);
+    AR.jitX = (AR.jitX || 0) * kj; AR.jitY = (AR.jitY || 0) * kj;
     /* 📹 가벼운 워치독 (0.5초마다): 영상이 멈췄거나 트랙이 끝났으면 바로 살려 낸다 */
     AR.watchT = (AR.watchT || 0) + dt;
     if (AR.watchT >= 0.5) { AR.watchT = 0; arVideoKick(); }
-    /* deviceorientation 데이터가 살아 있고, 광학 흐름이 바쁘지 않을 때만 보조 보정 */
-    var nowMs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
-    var oFresh = AR_ORIENT.seen > 0 && (nowMs - AR_ORIENT.seen) < 800;
-    var flowBusy = (typeof HAND !== 'undefined' && HAND) && (HAND.panActive || (st.t - (HAND.lastPanT || -9) < 0.35));
-    if (oFresh && !flowBusy && (AR_ORIENT.pendX || AR_ORIENT.pendY)) arAnchorPan(AR_ORIENT.pendX, AR_ORIENT.pendY);
+    /* 📱 deviceorientation 보조 — 기본 꺼둠 (광학 흐름과 이중 계산 + 센서 떨림 방지) */
+    if (AR_ORIENT_PUSH) {
+      var nowMs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      var oFresh = AR_ORIENT.seen > 0 && (nowMs - AR_ORIENT.seen) < 800;
+      var flowBusy = (typeof HAND !== 'undefined' && HAND) && (HAND.panActive || (st.t - (HAND.lastPanT || -9) < 0.35));
+      if (oFresh && !flowBusy && (AR_ORIENT.pendX || AR_ORIENT.pendY)) arAnchorPan(AR_ORIENT.pendX, AR_ORIENT.pendY);
+    }
   }
   AR_ORIENT.pendX = 0; AR_ORIENT.pendY = 0;
   arEdgeUpdate();
@@ -8408,7 +8491,7 @@ function setARPhoto(src) {
     DOM.arPhoto.classList.add('on');
   }
   AR.active = true;
-  AR.anchorX = 0; AR.anchorY = 0; AR_ORIENT.pendX = 0; AR_ORIENT.pendY = 0;
+  AR.anchorX = 0; AR.anchorY = 0; AR.dispX = 0; AR.dispY = 0; AR.jitX = 0; AR.jitY = 0; AR_ORIENT.pendX = 0; AR_ORIENT.pendY = 0;
   if (DOM.arBtn) { DOM.arBtn.classList.add('sel'); DOM.arBtn.setAttribute('aria-pressed', 'true'); }
   if (DOM.arBar) DOM.arBar.classList.remove('hidden');
   arStopTracks();
@@ -8469,7 +8552,7 @@ function arEnter() {
   if (AR.active) return;
   AR.active = true;
   AR.gf = 0;
-  AR.anchorX = 0; AR.anchorY = 0;
+  AR.anchorX = 0; AR.anchorY = 0; AR.dispX = 0; AR.dispY = 0; AR.jitX = 0; AR.jitY = 0; AR.jitSx = 0; AR.jitSy = 0;
   AR_ORIENT.pendX = 0; AR_ORIENT.pendY = 0;
   AR.token++;
   AR.tool = 'hand';
@@ -8486,11 +8569,12 @@ function arEnter() {
   arStartCamera(AR.facing);
 }
 function arExit() {
+  if (typeof arFollowCancel === 'function') arFollowCancel(true);
   AR.active = false;
   AR.token++;
   AR.camPending = false;
   AR.retrying = false;
-  AR.anchorX = 0; AR.anchorY = 0;
+  AR.anchorX = 0; AR.anchorY = 0; AR.dispX = 0; AR.dispY = 0; AR.jitX = 0; AR.jitY = 0;
   AR_ORIENT.pendX = 0; AR_ORIENT.pendY = 0;
   arStopTracks();
   arClearPhoto();
@@ -8501,6 +8585,7 @@ function arExit() {
   AR.lastError = '';
   arHideMsg();
   if (typeof handOnExit === 'function') handOnExit();
+  if (typeof shapeOnScene === 'function') shapeOnScene();
   if (DOM.arBtn) { DOM.arBtn.classList.remove('sel'); DOM.arBtn.setAttribute('aria-pressed', 'false'); }
   if (DOM.arBar) DOM.arBar.classList.add('hidden');
   arEdgeUpdate();
@@ -8581,9 +8666,10 @@ function drawARContactShadows(ctx) {
   var F = pengFx();
   if (pengVisible()) {
     var airH = Math.max(0, F.gy - F.oy);
+    var gShift = (typeof pengGroundShift === 'function') ? pengGroundShift() : 0;
     var shrink = clamp(1 - airH / (F.S * 2.0), 0.35, 1);
     var lieK = smooth(clamp(P.lieAnim || 0, 0, 1));
-    arGroundShadow(ctx, F.ox, F.gy + F.S * 0.02, F.S * (0.46 + 0.24 * lieK) * shrink, F.S * (0.115 - 0.015 * lieK) * shrink, 0.34 * shrink);
+    arGroundShadow(ctx, F.ox, F.gy + gShift + F.S * 0.02, F.S * (0.46 + 0.24 * lieK) * shrink, F.S * (0.115 - 0.015 * lieK) * shrink, 0.34 * shrink);
   }
   if (gugaVisible()) {
     var GF = gugaFx();
@@ -8682,6 +8768,130 @@ function drawARScanOverlay(ctx) {
   ctx.restore();
 }
 
+/* =====================================================================
+   🐧 아장아장 따라오기 — 카메라를 돌려 구구가가가 화면 가운데에서
+   멀어지면(좌우 14%·위아래 12% 넘게) 잠깐 기다렸다가(0.85초)
+   구구가가가 몸을 돌려 '월드 앵커'를 실제로 걸어서 가운데로 돌아와요!
+   · 카메라를 아주 살짝 움직일 땐 땅에 그대로 붙어 있고(작은 데드존),
+     크게 돌려 멀어지면 아장아장 걸어서 따라온다.
+   · sit_doze · 블록놀이 · 감자칩/밥 · 쓰다듬기 · 카메라 스캔 중엔 잠시 쉬어요.
+   ===================================================================== */
+var ARW = {
+  active: false, charge: 0, cool: 0, dir: 1, step: 0, amp: 0, sayT: 0, t: 0,
+  deadX: 0.14, deadY: 0.075, wait: 0.85, maxT: 7.5,
+  walked: 0, triggers: 0, lastDx: 0, lastDy: 0, capIdx: 0
+};
+var ARW_CAPS = ['기다려~ 구구!', '나도 갈래!', '구구! 기다려어~'];
+
+function arFollowCanWalk() {
+  if (!arVideoOn() || AR.scanning) return false;
+  if (typeof pengVisible !== 'function' || !pengVisible()) return false;
+  if (P.air || P.held || P.lying || P.lieAnim > 0.05 || P.onBed) return false;
+  if (st.pending || st.fade > 0.06 || st.povGugu) return false;
+  if (st.ptr.down) return false;
+  if (P.petHappyT > 0.05) return false;
+  if (typeof HAND !== 'undefined' && HAND && (HAND.petting || (HAND.curiousT || 0) > 0 || HAND.panActive)) return false;
+  if (typeof HAND !== 'undefined' && HAND && (st.t - (HAND.lastPanT || -9) < 0.45)) return false;
+  if (typeof CHIPS !== 'undefined' && CHIPS && CHIPS.on) return false;
+  if (typeof RICE !== 'undefined' && RICE && RICE.on) return false;
+  if (P.blk && P.blk.on) return false;
+  if (P.idle && (P.idle.st === 'sit_doze' || (P.idle.doze || 0) > 0.03)) return false;
+  if (P.turnT > 0 || P.spinT > 0 || P.returning || P.homeT > 0) return false;
+  if (typeof SHAPE !== 'undefined' && SHAPE && (SHAPE.edge.on || SHAPE.poke.on)) return false;
+  return true;
+}
+function arFollowCancel(resetIdle) {
+  if (ARW.active && typeof petCapHide === 'function') petCapHide();
+  ARW.active = false; ARW.t = 0; ARW.charge = 0; ARW.amp = 0; ARW.step = 0;
+  if (resetIdle && typeof P !== 'undefined' && P && P.idle) {
+    P.idle.roll = 0; P.idle.bob = 0; P.idle.amp = 0; P.idle.hop = 0;
+    P.idle.headTiltT = 0; P.idle.leanT = 0;
+  }
+}
+function arFollowStart() {
+  var ax = AR.anchorX || 0;
+  var dir = ax >= 0 ? -1 : 1;
+  ARW.active = true; ARW.t = 0; ARW.step = 0; ARW.amp = 0; ARW.dir = dir; ARW.walked = 0; ARW.sayT = 0; ARW.triggers++;
+  ARW.capIdx = (ARW.capIdx + 1) % ARW_CAPS.length;
+  var I = P.idle;
+  if (I) { I.st = 'breathe'; I.t = 0; I.doze = 0; I.sit = 0; I.hop = 0; I.leanT = 0; I.headTiltT = 0; }
+  P.turnT = 0; P.poutT = 0; P.manualT = 0;
+  P.idle.cool = Math.max(P.idle.cool || 0, 1.2);
+  var h = headScr();
+  petCapShow(ARW_CAPS[ARW.capIdx], h.x, h.y - 0.16 * h.s, '');
+  HAND.capHideT = 1.5;
+  fxSparkles(h.x, h.y - 0.1 * h.s, 2);
+  playSfx('pop', 0.25);
+  say('구구!', { dur: 1.3 });
+}
+function updateARFollow(dt) {
+  if (ARW.cool > 0) ARW.cool = Math.max(0, ARW.cool - dt);
+  if (!arVideoOn()) { if (ARW.active || ARW.charge > 0) arFollowCancel(true); return; }
+  var W = st.W || 390, H = st.H || 844;
+  var ax = AR.anchorX || 0, ay = AR.anchorY || 0;
+  var off = (Math.abs(ax) > W * ARW.deadX) || (Math.abs(ay) > H * ARW.deadY);
+  if (!ARW.active) {
+    if (!off) { ARW.charge = 0; return; }
+    if (!arFollowCanWalk()) { ARW.charge = Math.max(0, ARW.charge - dt * 0.6); return; }
+    ARW.charge += dt;
+    if (ARW.charge >= ARW.wait && ARW.cool <= 0) arFollowStart();
+    return;
+  }
+  if (!arFollowCanWalk()) { arFollowCancel(true); ARW.cool = 0.5; return; }
+  ARW.t += dt;
+  var F = pengFx(), S = F.S;
+  var distX = Math.abs(ax), distY = Math.abs(ay);
+  if ((distX < W * 0.015 && distY < H * 0.02) || ARW.t > ARW.maxT) {
+    AR.anchorX = 0; AR.anchorY = 0; AR.dispX = 0; AR.dispY = 0;
+    arAnchorClamp();
+    ARW.active = false; ARW.charge = 0; ARW.cool = 0.35; ARW.amp = 0; ARW.step = 0;
+    if (P.idle) { P.idle.roll = 0; P.idle.bob = 0; P.idle.amp = 0; P.idle.step = 0; P.idle.cool = Math.max(P.idle.cool || 0, 0.9); P.idle.faceFront = true; }
+    P.squash = 0.10; P.squashV = 0;
+    fxSparkles(F.ox, F.oy - 0.5 * S, 3);
+    if (typeof petCapHide === 'function') petCapHide();
+    return;
+  }
+  /* 실제로 월드 앵커를 한 걸음씩 가운데(0)로 옮긴다 */
+  var spd = clamp(0.20 * S + Math.max(distX, distY) * 0.30, 0.16 * S, 0.46 * S);
+  var stepX = Math.min(distX, spd * dt);
+  var stepY = Math.min(distY, spd * dt * 0.65);
+  if (stepX > 0) AR.anchorX = ax + (ax > 0 ? -stepX : stepX);
+  if (stepY > 0) AR.anchorY = ay + (ay > 0 ? -stepY : stepY);
+  arAnchorClamp();
+  ARW.walked += stepX + stepY;
+  ARW.lastDx = ax; ARW.lastDy = ay;
+  /* 뒤뚱뒤뚱 걸음 연출 — idle 과 같은 필드를 써서 몸·그림자·옷이 다 따라온다 */
+  var I = P.idle;
+  I.amp += (1 - I.amp) * Math.min(1, dt * 8);
+  I.step += dt * 8.6;
+  I.roll = Math.sin(I.step) * 0.11 * I.amp;
+  I.bob = Math.abs(Math.sin(I.step)) * 0.028 * S * I.amp;
+  I.sit += (0 - I.sit) * Math.min(1, dt * 8);
+  I.hop += (0 - I.hop) * Math.min(1, dt * 12);
+  I.headTiltT = Math.sin(I.step * 0.5) * 0.035 * I.amp;
+  I.leanT = 0;
+  var dirv = Math.abs(ax) > 4 ? (ax > 0 ? -1 : 1) : ARW.dir;
+  ARW.dir = dirv;
+  P.yaw += (dirv * 1.04 - P.yaw) * Math.min(1, dt * 7.5);
+  P.yawV = 0; P.turnT = 0; P.manualT = 0; P.poutT = 0;
+  I.dustT = (I.dustT || 0) - dt;
+  if (I.dustT <= 0 && I.amp > 0.5) {
+    I.dustT = rnd(0.24, 0.36);
+    fxDust(F.ox - dirv * 0.18 * S, F.gy + 2, 1);
+  }
+  ARW.sayT -= dt;
+  if (ARW.sayT <= 0) {
+    ARW.sayT = 1.15;
+    var h = headScr();
+    HAND.capHideT = Math.max(HAND.capHideT || 0, 1.4);
+    if (DOM.petCap && !DOM.petCap.classList.contains('show')) petCapShow(ARW_CAPS[ARW.capIdx], h.x, h.y - 0.16 * h.s, '');
+    else petCapPlace(h.x, h.y - 0.16 * h.s);
+    playSfx('pop', 0.10);
+  } else {
+    HAND.capHideT = Math.max(HAND.capHideT || 0, 0.5);
+  }
+}
+
 
 /* ===== idle.js ===== */
 /* =====================================================================
@@ -8726,6 +8936,8 @@ function idleAllowed() {
   if (st.spoon && st.spoon.state === 'dragging') return false;
   if (st.scene === 'mart' && st.mart && st.mart.req) return false;
   if (typeof HAND !== 'undefined' && HAND && (HAND.petting || (HAND.curiousT || 0) > 0)) return false;
+  if (typeof ARW !== 'undefined' && ARW && ARW.active) return false;
+  if (typeof SHAPE !== 'undefined' && SHAPE && (SHAPE.edge.on || SHAPE.poke.on)) return false;
   if (typeof CHIPS !== 'undefined' && CHIPS && CHIPS.on) return false;
   if (typeof RICE !== 'undefined' && RICE && RICE.on) return false;
   if (P.blk && P.blk.on) return false;
@@ -9037,19 +9249,75 @@ function blockOnScene() {
   B.on = false; B.phase = 'none'; B.t = 0; B.blocks = []; B.paused = false; B.wob = 0;
   B.popped = []; B.lifted = []; B.landedFlg = []; B.tidied = []; B.landed = 0; B.toppled = false; B.cleared = false;
   B.cool = rnd(8, 15);
+  B.userStart = false; B.autoT = rnd(6, 10);
 }
 
-function blockReady() {
+/* soft=true: 궁금해하기(HAND.curiousT)·잠깐의 cooldown·호기심 연출은 무시하고 '진짜 막는 것'만 본다 */
+function blockReady(soft) {
   var B = P.blk;
-  if (!B || B.on || B.cool > 0) return false;
+  if (!B || B.on) return false;
+  if (!soft && B.cool > 0) return false;
   if (!pengVisible() || st.pending || st.fade > 0.05) return false;
   if (P.air || P.held || P.lying || P.onBed || st.scene === 'bath' || st.povGugu) return false;
   if (P.cookieRig || P.tease || P.returning || P.homeT > 0) return false;
   if (typeof GU !== 'undefined' && GU && GU.on && GU.inCage) return false;
-  if (typeof HAND !== 'undefined' && HAND && (HAND.petting || (HAND.curiousT || 0) > 0)) return false;
+  if (typeof HAND !== 'undefined' && HAND && HAND.petting) return false;
+  if (!soft && typeof HAND !== 'undefined' && HAND && (HAND.curiousT || 0) > 0) return false;
   if (typeof CHIPS !== 'undefined' && CHIPS && CHIPS.on) return false;
   if (typeof RICE !== 'undefined' && RICE && RICE.on) return false;
   if (st.ptr.down) return false;
+  if (!soft) {
+    if (typeof SHAPE !== 'undefined' && SHAPE && (SHAPE.edge.on || SHAPE.poke.on)) return false;
+    if (typeof ARW !== 'undefined' && ARW && (ARW.active || ARW.charge > 0.2)) return false;
+  }
+  return true;
+}
+
+/* 자율 블록놀이 타이머가 도는 조건 — 손으로 한참 놀아 주는 중·간식·졸기·다른 연출 중엔 쉰다 */
+function blockAutoAllowed() {
+  var B = P.blk;
+  if (!B || B.on) return false;
+  if (P.idleOn === false || (P.idle && P.idle.on === false)) return false;   /* 자율 움직임을 꺼 둔 상태(테스트·설정)에선 자동 시작 안 함 */
+  if (!pengVisible() || st.pending || st.fade > 0.05 || st.povGugu) return false;
+  if (P.air || P.held || P.lying || P.onBed || st.scene === 'bath') return false;
+  if (P.cookieRig || P.tease || P.returning || P.homeT > 0) return false;
+  if (typeof GU !== 'undefined' && GU && GU.on && GU.inCage) return false;
+  if (P.idle && (P.idle.st === 'sit_doze' || (P.idle.doze || 0) > 0.03)) return false;
+  if (typeof HAND !== 'undefined' && HAND && HAND.petting) return false;
+  if (typeof CHIPS !== 'undefined' && CHIPS && CHIPS.on) return false;
+  if (typeof RICE !== 'undefined' && RICE && RICE.on) return false;
+  if (st.ptr.down) return false;
+  if (typeof AR !== 'undefined' && AR && AR.active && AR.scanning) return false;
+  if (typeof SHAPE !== 'undefined' && SHAPE && (SHAPE.edge.on || SHAPE.poke.on)) return false;
+  if (typeof ARW !== 'undefined' && ARW && ARW.active) return false;
+  return true;
+}
+
+/* 🎮 놀아주기 → 🧱 블록놀이 버튼 전용: 방해가 되는 귀여운 상태(졸기·따라오기·모서리/막대 호기심·쓰다듬기/궁금해하기·장난)를
+   말끔히 정리하고 바로 블록놀이를 시작한다! (카메라를 손에 들고 흔들어도 궁금해하기에 막히지 않음) */
+function blockForceStart() {
+  var B = P.blk;
+  if (!B || B.on) return false;
+  if (!pengVisible() || st.pending || st.fade > 0.05 || st.povGugu) return false;
+  if (P.air || P.held || P.lying || P.onBed || st.scene === 'bath') return false;
+  if (typeof GU !== 'undefined' && GU && GU.on && GU.inCage) return false;
+  if (typeof CHIPS !== 'undefined' && CHIPS && CHIPS.on) return false;
+  if (typeof RICE !== 'undefined' && RICE && RICE.on) return false;
+  if (st.ptr.down) return false;
+  if (typeof arFollowCancel === 'function') arFollowCancel(true);
+  if (typeof shapeEdgeCancel === 'function') shapeEdgeCancel();
+  if (typeof shapePokeCancel === 'function') shapePokeCancel();
+  if (typeof idleDozeEnd === 'function') idleDozeEnd(false);
+  if (typeof HAND !== 'undefined' && HAND) {
+    HAND.petting = false; HAND.active = false; HAND.curiousT = 0;
+    if (HAND.curiousOn && typeof handCuriousEnd === 'function') handCuriousEnd();
+  }
+  P.tease = null; P.wiggle = 0; P.wiggleT = 0; P.petHappyT = 0; P.poutT = 0; P.manualT = 0; P.returning = false;
+  var I = P.idle;
+  if (I) { I.doze = 0; I.st = 'breathe'; I.t = 0; I.dur = 1.2; I.cool = 0; I.amp = 0; I.roll = 0; I.bob = 0; I.hop = 0; I.sit = 0; I.leanT = 0; I.leanHold = 0; I.headTiltT = 0; }
+  if (typeof petCapHide === 'function') petCapHide();
+  B.cool = 0;
+  blockStart(true);
   return true;
 }
 
@@ -9187,10 +9455,12 @@ function blockCryClear(cheer) {
   }
 }
 
-function blockStart() {
+function blockStart(userReq) {
   var B = P.blk;
   if (!B || B.on) return;
   B.on = true; B.phase = 'take_out'; B.t = 0; B.paused = false;
+  B.userStart = !!userReq;
+  B.autoT = rnd(9, 16);
   B.n = 3; B.side = blockSidePick();
   B.topple = Math.random() < 0.5; B.toppled = false; B.cleared = false; B.wob = 0;
   B.landed = 0; B.popped = []; B.lifted = []; B.landedFlg = []; B.tidied = [];
@@ -9211,13 +9481,19 @@ function blockStart() {
   P.energy = 0;
   say('구구! 🧱', { dur: 1.3 });
   playSfx('rustle', 0.45);
+  if (B.userStart) {
+    playSfx('pop', 0.42);
+    var Fs = pengFx();
+    fxText(clamp(Fs.ox + blockTowerX() * Fs.S, 100, st.W - 100), Fs.oy - 1.05 * Fs.S, '블록놀이! 🧱', '#ff8a3d', 24);
+    toast('🧱 블록놀이 시작! 탑을 톡 쳐 보세요~');
+  }
 }
 
 function blockFinish() {
   var B = P.blk;
   blockCryClear(false);
   B.on = false; B.phase = 'none'; B.t = 0; B.blocks = []; B.wob = 0; B.paused = false;
-  B.poked = false;
+  B.poked = false; B.userStart = false; B.autoT = rnd(9, 16);
   B.cool = rnd(12, 25);
   var I = P.idle;
   I.headTiltT = 0; I.leanT = 0; I.hop = 0; I.sit = 0; I.roll = 0; I.bob = 0;
@@ -9229,7 +9505,7 @@ function blockCancel() {
   if (!B || !B.on) return;
   blockCryClear(false);
   B.on = false; B.phase = 'none'; B.t = 0; B.blocks = []; B.wob = 0; B.paused = false;
-  B.poked = false;
+  B.poked = false; B.userStart = false; B.autoT = rnd(9, 16);
   B.cool = rnd(9, 15);
   var I = P.idle;
   I.headTiltT = 0; I.leanT = 0; I.hop = 0; I.sit = 0;
@@ -9254,6 +9530,16 @@ function updateBlocks(dt) {
   if (!B) return;
   if (!B.on) {
     if (idleAllowed()) B.cool = Math.max(0, B.cool - dt);
+    /* 🧱 자율 블록놀이 타이머 — 실제 시간으로 흘러서 7~13초쯤 지나면(궁금해하기/팬 흔들림에 막히지 않고) 스스로 블록을 꺼낸다 */
+    if (B.autoT === undefined) B.autoT = rnd(6, 10);
+    if (blockAutoAllowed()) {
+      B.autoT = Math.max(0, B.autoT - dt);
+      if (B.autoT <= 0 && blockReady(true)) {
+        if (typeof HAND !== 'undefined' && HAND) { HAND.curiousT = 0; HAND.petting = false; if (HAND.curiousOn && typeof handCuriousEnd === 'function') handCuriousEnd(); }
+        if (typeof ARW !== 'undefined' && ARW) arFollowCancel(true);
+        blockStart();
+      }
+    }
     return;
   }
   // 딱딱 끊어야 하는 상황(들려 올라감·던져짐·누움·잠·다른 씬)이면 블록을 슥 치운다
@@ -9274,7 +9560,9 @@ function updateBlocks(dt) {
   // ✋ 쓰다듬는 중 · 👀 카메라 스캔에 궁금해하는 중 · 손가락으로 만지는 중 · 동생 장난 중에는 잠시 멈춤(블록은 그대로 옆에)
   // 단, 툭→와르르→융앙 연출 중에는 잠깐의 터치로 멈추지 않는다
   var motionPhase = (B.phase === 'pwob' || B.phase === 'collapse' || B.phase === 'cry' || B.phase === 'ptidy');
-  var paused = !motionPhase && (!!(HAND && (HAND.petting || (HAND.curiousT || 0) > 0)) || P.petHappyT > 0.05 || st.ptr.down || !!P.tease || P.laughAtGugaT > 0);
+  var handBlock = !!(typeof HAND !== 'undefined' && HAND && (HAND.petting || (HAND.curiousT || 0) > 0));
+  /* 사용자가 🧱 블록놀이 버튼으로 직접 시작한 판은 카메라를 흔들어 궁금해해도 멈추지 않는다 */
+  var paused = !motionPhase && (st.ptr.down || !!P.tease || P.laughAtGugaT > 0 || (!B.userStart && (handBlock || P.petHappyT > 0.05)));
   if (paused) { B.paused = true; B.sayT = 0; B.capT = 0; return; }
   B.paused = false;
   B.t += dt;
@@ -9380,8 +9668,9 @@ function updateBlocks(dt) {
 
   /* ---------- 1) take_out: 봉투에서 블록을 톡톡 꺼내 바닥에 늘어놓기 ---------- */
   if (B.phase === 'take_out') {
+    var uBase = B.userStart ? 0.02 : 0.10, uGap = B.userStart ? 0.26 : 0.34;
     for (var i = 0; i < B.n; i++) {
-      var ti = 0.10 + i * 0.34;
+      var ti = uBase + i * uGap;
       var k = clamp((B.t - ti) / 0.34, 0, 1);
       if (k <= 0) continue;
       var b = B.blocks[i];
@@ -9399,7 +9688,7 @@ function updateBlocks(dt) {
     P.yawV = 0;
     I.leanT = B.side * 0.07; I.leanHold = 0.2;
     I.headTiltT = B.side * 0.05 * Math.sin(B.t * 7);
-    if (B.t >= BLK_T_GIVE) { B.phase = 'stack'; B.t = 0; B.landed = 0; }
+    if (B.t >= (B.userStart ? 1.15 : BLK_T_GIVE)) { B.phase = 'stack'; B.t = 0; B.landed = 0; }
     return;
   }
 
@@ -9860,8 +10149,9 @@ function handAnalyze(prev, cur, MW, MH, box, diffTh) {
 
 /* ---------- 화면이 어느 쪽으로 얼마나 움직였는지 (거친 블록 정합 + 서브픽셀) ---------- */
 function handShift(prev, cur, MW, MH, maxS) {
-  var best = { dx: 0, dy: 0, err: 1e9, fx: 0, fy: 0 };
+  var best = { dx: 0, dy: 0, err: 1e9, fx: 0, fy: 0, conf: 0 };
   var W = 2 * maxS + 1, errs = new Float32Array(W * W);
+  var sumErr = 0;
   for (var dy = -maxS; dy <= maxS; dy++) {
     for (var dx = -maxS; dx <= maxS; dx++) {
       var err = 0, cnt = 0;
@@ -9874,9 +10164,13 @@ function handShift(prev, cur, MW, MH, maxS) {
       }
       err = err / Math.max(1, cnt);
       errs[(dy + maxS) * W + (dx + maxS)] = err;
+      sumErr += err;
       if (err < best.err) { best.dx = dx; best.dy = dy; best.err = err; }
     }
   }
+  /* 봉우리 선명도(신뢰도): 가장 좋은 정합이 전체 평균보다 얼마나 뚜렷하게 낮은지 */
+  var meanErr = sumErr / (W * W);
+  best.conf = (meanErr - best.err) / Math.max(0.25, meanErr);
   /* 서브픽셀 보정 (포물선 피팅) — 월드 앵커가 17px씩 툭툭 튀지 않고 부드럽게 따라오도록 */
   var fx = best.dx, fy = best.dy;
   var bx = best.dx + maxS, by = best.dy + maxS, e0 = best.err;
@@ -9890,6 +10184,13 @@ function handShift(prev, cur, MW, MH, maxS) {
   }
   best.fx = fx; best.fy = fy;
   return best;
+}
+/* 밝기 격자에 무늬가 충분한가? (허옇거나 깜깜한 화면에선 이동 추정이 노이즈를 만든다) */
+function handTexScore(a, MW, MH) {
+  var n = MW * MH, cnt = 0, s = 0, s2 = 0;
+  for (var i = 0; i < n; i += 3) { var v = a[i]; s += v; s2 += v * v; cnt++; }
+  var m = s / Math.max(1, cnt);
+  return s2 / Math.max(1, cnt) - m * m;
 }
 
 /* ---------- 실시간 <video> 프레임 → 64×48 휘도 배열 ---------- */
@@ -9947,9 +10248,22 @@ function handSampleFrame() {
   var panKeep = res.panScore >= S.panOff;
   var sh = null;
   if (panHit || HAND.panActive) {
-    sh = handShift(prev, cur, HAND.MW, HAND.MH, 3);
-    HAND.shiftX = sh.dx; HAND.shiftY = sh.dy;
+    /* 밝기 무늬가 없는 뻔한 화면에선 이동 추정을 쉬고, 봉우리가 흐릿한 정합은 버린다 */
+    if (handTexScore(cur, HAND.MW, HAND.MH) >= 36) {
+      sh = handShift(prev, cur, HAND.MW, HAND.MH, 3);
+      if (sh) {
+        HAND.shiftConf = sh.conf;
+        if (Math.abs(sh.dx) >= 3 || Math.abs(sh.dy) >= 3) sh = null;   /* 탐색 범위 끝 = 너무 빠르거나 실패 */
+        else if (sh.conf < 0.22) sh = null;                             /* 봉우리가 흐릿하면 버림 */
+        else if (sh.dx === 0 && sh.dy === 0) sh = null;                 /* 정수 이동 0 = 느린 이동 또는 ±2px 잡음 → 앵커 안 움직임 */
+      }
+    } else HAND.shiftConf = 0;
+    if (sh) { HAND.shiftX = sh.dx; HAND.shiftY = sh.dy; }
   }
+  /* 진짜 팬 판정: 두 샘플 연속 + 광학 흐름이 '일관된 이동'을 보여야 함 (손에 든 폰의 ±2px 떨림은 팬이 아니다) */
+  var panCoherent = !!(panHit && sh && (Math.abs(sh.dx) + Math.abs(sh.dy)) >= 1);
+  if (panCoherent) HAND.panHitN = (HAND.panHitN || 0) + 1; else HAND.panHitN = 0;
+  var panGo = !!(panHit && ((HAND.panActive && sh) || (panCoherent && HAND.panHitN >= 2)));
   /* 🌐 화면 전체에서 움직이는 '진짜 손'의 중심 (공중에서 화면 속 음식을 집을 때) */
   handGlobalCentroid(prev, cur, HAND.MW, HAND.MH, S.diff);
 
@@ -9991,9 +10305,11 @@ function handSampleFrame() {
       }
     } else HAND.chipHitT = 0;
   } else { HAND.blkT = false; HAND.chipT = false; }
+  /* 📐 오프라인 모양·모서리 감지 (같은 64×48 밝기 격자 · 네트워크 없음) */
+  if (typeof shapeSample === 'function') shapeSample(cur, mp);
   for (var c = 0; c < n; c++) prev[c] = cur[c];
 
-  if (panHit) {
+  if (panGo) {
     HAND.panActive = true; HAND.lastPanT = st.t;
   } else if (HAND.panActive && (!panKeep && st.t - HAND.lastPanT > 0.28)) {
     HAND.panActive = false;
@@ -10244,11 +10560,12 @@ function updateHand(dt) {
   if (HAND.active && st.t - HAND.lastSeeT > 0.32) HAND.active = false;
   if (HAND.enabled && HAND.active && HAND.petting && AR.mode === 'video') handPetTick(dt);
   else handPetIdle(dt);
-  /* 👀 카메라 스캔(배경 전체 이동) → 2초쯤 신기하게 쳐다보기 */
-  if (HAND.panActive && AR.mode === 'video') {
+  /* 👀 카메라 스캔(배경 전체 이동) → 2초쯤 신기하게 쳐다보기 (단, 🧱 버튼으로 시작한 블록놀이 중엔 방해하지 않음) */
+  var blkUserPlay = !!(typeof P !== 'undefined' && P && P.blk && P.blk.on && P.blk.userStart);
+  if (HAND.panActive && AR.mode === 'video' && !blkUserPlay) {
     HAND.curiousT = Math.max(HAND.curiousT || 0, 2.0);
   }
-  if (HAND.curiousT > 0) {
+  if (HAND.curiousT > 0 && !blkUserPlay) {
     if (AR.mode === 'video') { HAND.curiousT -= dt; handCuriousFrame(dt); }
     else HAND.curiousT = 0;
   } else if (HAND.curiousOn) {
@@ -10275,8 +10592,9 @@ function updateHandUI() {
     DOM.arMoveBtn.classList.toggle('sel', mv);
     DOM.arMoveBtn.setAttribute('aria-pressed', mv ? 'true' : 'false');
   }
+  var trayOpen = (typeof shellTrayOpen === 'function') ? shellTrayOpen() : !!(typeof FOOD !== 'undefined' && FOOD && FOOD.open);
   if (DOM.arGuide) {
-    var showG = AR.active && (AR.mode === 'video' || AR.mode === 'photo') && !(typeof FOOD !== 'undefined' && FOOD && FOOD.open);
+    var showG = AR.active && (AR.mode === 'video' || AR.mode === 'photo') && !trayOpen;
     DOM.arGuide.classList.toggle('hidden', !showG);
     if (showG) {
       var txt = AR.mode === 'video'
@@ -10285,8 +10603,8 @@ function updateHandUI() {
       if (DOM.arGuide.textContent !== txt) DOM.arGuide.textContent = txt;
     }
   }
-  /* 카메라가 없는 폴백(기본 모드)에서는 손 인식 도구를 숨겨 화면을 비워 둔다 */
-  if (DOM.arTool) DOM.arTool.classList.toggle('hidden', !AR.active || AR.mode === 'none' || !!(typeof FOOD !== 'undefined' && FOOD && FOOD.open));
+  /* 카메라가 없는 폴백(기본 모드)에서는 손 인식 도구를 숨겨 화면을 비워 둔다 (트레이 열면 같이 숨김) */
+  if (DOM.arTool) DOM.arTool.classList.toggle('hidden', !AR.active || AR.mode === 'none' || trayOpen);
 }
 function toggleHand() {
   if (typeof arCamFallback === 'function' && arCamFallback()) { toast(AR_NO_CAM_TOAST); return; }
@@ -10995,6 +11313,7 @@ var FOOD = { open: false, drag: null };
 function foodTrayOpen() {
   if (FOOD.open) { foodTrayClose(); return; }
   FOOD.open = true;
+  if (typeof wardTrayClose === 'function') wardTrayClose();
   closeMoreSheet();
   if (DOM.foodTray) DOM.foodTray.classList.remove('hidden');
   if (typeof updateHandUI === 'function') updateHandUI();
@@ -11226,6 +11545,7 @@ function drawFoodHalo(ctx) {
 /* ---------- 🎮 놀아주기 시트 · 미니멀 AR 셸 ---------- */
 function openMoreSheet() {
   if (FOOD.open) { FOOD.open = false; if (DOM.foodTray) DOM.foodTray.classList.add('hidden'); }
+  if (typeof wardTrayClose === 'function') wardTrayClose();
   updateMoreSheetUI();
   if (DOM.moreSheet) DOM.moreSheet.classList.add('show');
   if (DOM.moreBackdrop) DOM.moreBackdrop.classList.add('show');
@@ -11261,8 +11581,10 @@ function shellBlocksShow() {
   closeMoreSheet();
   if (P.blk && P.blk.on) { blockCancel(); toast('🧱 블록을 정리했어요!'); return; }
   P.blk.cool = 0;
-  if (typeof blockStart === 'function' && blockReady()) blockStart();
-  else toast('지금은 블록놀이를 못 해요! 구구가가가 바닥에 있을 때 해 보세요~');
+  /* 버튼으로 직접 시작: 졸기·따라오기·모서리/막대 호기심·쓰다듬기/궁금해하기를 말끔히 정리하고 바로 시작! */
+  if (typeof blockForceStart === 'function' && blockForceStart()) return;
+  if (typeof blockStart === 'function' && blockReady()) { blockStart(); return; }
+  toast('지금은 블록놀이를 못 해요! 구구가가가 바닥에 있을 때 해 보세요~');
 }
 function initShell() {
   /* 🍚 밥그릇·🥔 감자칩 트레이 아이콘은 CHIPS_FILE 을 통해 바인딩 — 단독 실행 HTML에서도 data URI 로 박혀 404 없음 */
@@ -11270,6 +11592,7 @@ function initShell() {
   if (DOM.foodChipsImg && typeof CHIPS_FILE !== 'undefined') DOM.foodChipsImg.src = ASSET_BASE + CHIPS_FILE.closed;
   if (DOM.tbFeed) DOM.tbFeed.addEventListener('click', function () { unlockAudio(); foodTrayOpen(); });
   if (DOM.tbPlay) DOM.tbPlay.addEventListener('click', function () { unlockAudio(); openMoreSheet(); });
+  if (DOM.tbWard) DOM.tbWard.addEventListener('click', function () { unlockAudio(); if (typeof wardTrayToggle === 'function') wardTrayToggle(); });
   if (DOM.foodClose) DOM.foodClose.addEventListener('click', function () { unlockAudio(); foodTrayClose(); });
   if (DOM.foodCamBtn) DOM.foodCamBtn.addEventListener('click', function () { unlockAudio(); if (typeof toggleAirGrab === 'function') toggleAirGrab(); });
   foodBindItem(DOM.foodRice, 'rice');
@@ -11292,20 +11615,1160 @@ function initShell() {
 }
 
 
+/* ===== wardrobe.js ===== */
+/* =====================================================================
+   👗 옷장 — 유치원 모자 · 비옷 · 우산 · 패딩 · 티셔츠
+   · 👗 옷장 버튼 → 아래 트레이에서 옷을 구구가가에게 끌어다 입히거나 톡 눌러 입혀요
+   · 모자(1) + 옷(비옷/패딩/티셔츠 중 1) + 우산(1) 겹쳐 입기 가능!
+   · 입힌 옷은 구구가가의 숨쉬기·걷기·뒤뚱·졸기·점프·카메라 AR 크기에 그대로 따라붙어요
+   · 저장은 새 키(gugu_hat · gugu_outfit · gugu_umbrella)만 사용 (기존 기록 안 건드림)
+   ===================================================================== */
+var WARD = { hat: '', body: '', umb: '', open: false, drag: null, loaded: false, lastKind: '', wearCount: 0 };
+var WARD_SAVE_KEYS = { hat: 'gugu_hat', body: 'gugu_outfit', umb: 'gugu_umbrella' };
+var WARD_ITEMS = [
+  { kind: 'kinder_hat', slot: 'hat', label: '유치원 모자', short: '유치원 모자', cap: '우와! 유치원 모자 어때?' },
+  { kind: 'raincoat', slot: 'body', label: '비옷', short: '비옷', cap: '비 와도 끄떡없어! 구구!' },
+  { kind: 'umbrella', slot: 'umb', label: '우산', short: '우산', cap: '우산 들었어! 구구!' },
+  { kind: 'puffer', slot: 'body', label: '패딩', short: '패딩', cap: '따뜻해~ 구구!' },
+  { kind: 'tshirt', slot: 'body', label: '티셔츠', short: '티셔츠', cap: '티셔츠 입었어! 구구!' }
+];
+var WARD_ITEM_IDS = [['wardItemKinder', 'wardIcKinder', 'kinder_hat'], ['wardItemRain', 'wardIcRain', 'raincoat'], ['wardItemUmb', 'wardIcUmb', 'umbrella'], ['wardItemPuffer', 'wardIcPuffer', 'puffer'], ['wardItemShirt', 'wardIcShirt', 'tshirt']];
+
+function wardItem(kind) {
+  for (var i = 0; i < WARD_ITEMS.length; i++) if (WARD_ITEMS[i].kind === kind) return WARD_ITEMS[i];
+  return null;
+}
+function wardSavedGet(key) { try { return localStorage.getItem(key) || ''; } catch (e) { return ''; } }
+function wardLoadSaved() {
+  var h = wardSavedGet(WARD_SAVE_KEYS.hat);
+  WARD.hat = (h === 'kinder_hat') ? h : '';
+  var b = wardSavedGet(WARD_SAVE_KEYS.body);
+  WARD.body = (b === 'raincoat' || b === 'puffer' || b === 'tshirt') ? b : '';
+  var u = wardSavedGet(WARD_SAVE_KEYS.umb);
+  WARD.umb = (u === 'umbrella') ? u : '';
+}
+function wardSave() {
+  try { localStorage.setItem(WARD_SAVE_KEYS.hat, WARD.hat || ''); } catch (e) {}
+  try { localStorage.setItem(WARD_SAVE_KEYS.body, WARD.body || ''); } catch (e) {}
+  try { localStorage.setItem(WARD_SAVE_KEYS.umb, WARD.umb || ''); } catch (e) {}
+}
+function wardWornCount() { return (WARD.hat ? 1 : 0) + (WARD.body ? 1 : 0) + (WARD.umb ? 1 : 0); }
+
+/* ---------- 입히기 / 벗기기 ---------- */
+function wardWear(kind, silent) {
+  var it = wardItem(kind);
+  if (!it) return false;
+  WARD[it.slot] = kind;
+  WARD.lastKind = kind; WARD.wearCount++;
+  wardSave();
+  wardRefreshUI();
+  if (WARD.open) wardTrayClose();
+  if (silent) return true;
+  var h = headScr(), F = pengFx();
+  fxSparkles(h.x, h.y - 0.12 * h.s, 5);
+  fxSparkles(F.ox + rnd(-0.2, 0.2) * F.S, F.oy - 0.45 * F.S, 4);
+  fxText(clamp(h.x, 100, st.W - 100), h.y - 0.34 * h.s, it.label + ' 쏙!', '#ff5d95', 22);
+  playSfx('rustle', 0.34);
+  playSfx('sparkle', 0.4);
+  petCapShow(it.cap, h.x, h.y - 0.16 * h.s, '');
+  HAND.capHideT = 1.9;
+  P.poutT = 0; P.manualT = 0;
+  P.squash = 0.12; P.squashV = 0;
+  P.waveT = Math.max(P.waveT, 0.7); P.waveSide = 1;
+  P.expr = 'happy'; P.exprT = Math.max(P.exprT || 0, 1.2);
+  P.blushL = Math.min(1, (P.blushL || 0.35) + 0.12); P.blushR = Math.min(1, (P.blushR || 0.35) + 0.12);
+  say(pick(['구구가가~ ✨', '구가! 구가!!', '구구! 😆']), { voice: pickVoice(['gugu', 'guga', 'gu']), dur: 1.6 });
+  addHappy(1);
+  return true;
+}
+function wardClear(silent) {
+  var had = wardWornCount() > 0;
+  WARD.hat = ''; WARD.body = ''; WARD.umb = '';
+  wardSave();
+  wardRefreshUI();
+  if (silent) return had;
+  if (had) {
+    var h = headScr();
+    fxSparkles(h.x, h.y - 0.2 * h.s, 4);
+    playSfx('rustle', 0.3);
+    petCapShow('다 벗었어~ 구구!', h.x, h.y - 0.16 * h.s, '');
+    HAND.capHideT = 1.6;
+    P.squash = 0.09; P.squashV = 0;
+    say('구구~', { dur: 1.3 });
+  }
+  toast(had ? '🧹 구구가가 옷을 다 벗겼어요!' : '👗 입고 있던 옷이 없어요!');
+  return had;
+}
+function wardRefreshUI() {
+  for (var i = 0; i < WARD_ITEMS.length; i++) {
+    var it = WARD_ITEMS[i];
+    var el = DOM[WARD_ITEM_IDS[i][0]];
+    if (el) el.classList.toggle('worn', WARD[it.slot] === it.kind);
+  }
+}
+
+/* ---------- 트레이 열기 / 닫기 ---------- */
+function wardTrayOpen() {
+  if (WARD.open) return;
+  WARD.open = true;
+  if (typeof foodTrayClose === 'function') foodTrayClose();
+  if (typeof closeMoreSheet === 'function') closeMoreSheet();
+  if (DOM.wardTray) DOM.wardTray.classList.remove('hidden');
+  wardRefreshUI();
+  if (typeof updateHandUI === 'function') updateHandUI();
+}
+function wardTrayClose() {
+  WARD.open = false;
+  if (DOM.wardTray) DOM.wardTray.classList.add('hidden');
+  wardDragReset();
+  if (typeof updateHandUI === 'function') updateHandUI();
+}
+function wardTrayToggle() { if (WARD.open) wardTrayClose(); else wardTrayOpen(); }
+function shellTrayOpen() { return !!WARD.open || !!(typeof FOOD !== 'undefined' && FOOD && FOOD.open); }
+
+/* ---------- 끌어다 입히기 (🍚 밥주기와 같은 포인터 드래그 + 놓으면 쏙) ---------- */
+function wardDragReset() {
+  var d = WARD.drag;
+  if (!d) return;
+  var el = d.el;
+  if (el) {
+    el.classList.remove('dragging'); el.classList.remove('over');
+    el.style.position = ''; el.style.left = ''; el.style.top = '';
+  }
+  WARD.drag = null;
+}
+function wardOverPenguin(cx, cy) {
+  if (typeof pengVisible !== 'function' || !pengVisible()) return false;
+  var r = DOM.stage.getBoundingClientRect();
+  var x = cx - r.left, y = cy - r.top;
+  if (hitPenguin(x, y)) return true;
+  var h = headScr();
+  return Math.hypot(x - h.x, y - h.y) < 0.62 * h.s;
+}
+function wardBindItem(el, kind) {
+  if (!el) return;
+  var onDown = function (e) {
+    if (e.preventDefault) e.preventDefault();
+    unlockAudio();
+    if (WARD.drag) return;
+    var r = el.getBoundingClientRect();
+    WARD.drag = { el: el, kind: kind, sx: e.clientX || 0, sy: e.clientY || 0, moved: 0, over: false };
+    try { if (el.setPointerCapture && e.pointerId !== undefined) el.setPointerCapture(e.pointerId); } catch (err) {}
+    el.classList.add('dragging');
+    el.style.position = 'fixed';
+    el.style.left = Math.round((e.clientX || 0) - (r.width || 96) / 2) + 'px';
+    el.style.top = Math.round((e.clientY || 0) - (r.height || 104) / 2) + 'px';
+    playSfx('pop', 0.25);
+  };
+  var onMove = function (e) {
+    var d = WARD.drag; if (!d || d.el !== el) return;
+    if (e.preventDefault) e.preventDefault();
+    var cx = e.clientX || 0, cy = e.clientY || 0;
+    d.moved += Math.hypot(cx - d.sx, cy - d.sy);
+    d.sx = cx; d.sy = cy;
+    el.style.left = Math.round(cx - 50) + 'px';
+    el.style.top = Math.round(cy - 55) + 'px';
+    var over = wardOverPenguin(cx, cy);
+    d.over = over;
+    el.classList.toggle('over', over);
+  };
+  var onUp = function (e) {
+    var d = WARD.drag; if (!d || d.el !== el) return;
+    var tap = d.moved < 10;
+    var over = d.over || wardOverPenguin(e.clientX || 0, e.clientY || 0);
+    var k = d.kind;
+    wardDragReset();
+    if (tap || over) wardWear(k);
+    else toast('구구가가 위에 놓아야 입혀져요! 👗');
+  };
+  el.addEventListener('pointerdown', onDown);
+  el.addEventListener('pointermove', onMove);
+  el.addEventListener('pointerup', onUp);
+  el.addEventListener('pointercancel', function () { wardDragReset(); });
+}
+
+/* ---------- 드롭 후광 (끌고 구구가가 위에 오면 반짝) ---------- */
+function drawWardHalo(ctx) {
+  var d = WARD.drag;
+  if (!d || !d.over || typeof pengVisible !== 'function' || !pengVisible()) return;
+  var F = pengFx(), S = F.S, t = st.t;
+  ctx.save();
+  var pr = 0.5 + 0.5 * Math.sin(t * 8);
+  ctx.strokeStyle = 'rgba(120,205,255,' + (0.7 + 0.25 * pr).toFixed(3) + ')';
+  ctx.lineWidth = 4; ctx.setLineDash([9, 8]); ctx.lineDashOffset = -t * 30;
+  ctx.beginPath(); ctx.ellipse(F.ox, F.oy - 0.62 * S, 0.66 * S + 6 * pr, 0.86 * S + 6 * pr, 0, 0, TAU); ctx.stroke();
+  ctx.setLineDash([]);
+  var g = ctx.createRadialGradient(F.ox, F.oy - 0.6 * S, 0.2 * S, F.ox, F.oy - 0.6 * S, 0.9 * S);
+  g.addColorStop(0, 'rgba(170,225,255,0.30)');
+  g.addColorStop(1, 'rgba(170,225,255,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(F.ox, F.oy - 0.6 * S, 0.85 * S, 0.98 * S, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+
+/* =====================================================================
+   🎨 구구가가 몸에 입히는 옷 그림 (스프라이트 픽셀 좌표 0..482 × 0..720)
+   — drawPenguinPhoto 의 변환(숨쉬기 · 걷기 · 기울기 · 눕기 · 점프 · AR 크기) 안에서
+     그대로 그려지므로 어떤 움직임에도 옷이 찰떡같이 따라붙는다.
+   ===================================================================== */
+function wardStar(ctx, cx, cy, R, r) {
+  ctx.beginPath();
+  for (var i = 0; i < 10; i++) {
+    var rr = (i % 2 === 0) ? R : r;
+    var a = -Math.PI / 2 + i * Math.PI / 5;
+    if (i === 0) ctx.moveTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+    else ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+  }
+  ctx.closePath(); ctx.fill();
+}
+function wardRR(ctx, x, y, w, h, r) {
+  r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function wardXform(ctx, k, yaw) {
+  var c = Math.cos(yaw || 0);
+  var fx = 0.68 + 0.32 * Math.abs(c);
+  ctx.scale(fx, 1);
+  ctx.translate(-241 * k, -720 * k);
+  ctx.scale(k, k);
+}
+
+function wardDrawHood(ctx) {
+  ctx.save();
+  var gh = ctx.createLinearGradient(0, -20, 0, 360);
+  gh.addColorStop(0, 'rgba(255,246,180,0.95)');
+  gh.addColorStop(0.5, 'rgba(255,226,100,0.93)');
+  gh.addColorStop(1, 'rgba(246,196,60,0.92)');
+  ctx.fillStyle = gh;
+  ctx.beginPath();
+  ctx.ellipse(241, 178, 204, 188, 0, 0, TAU);
+  ctx.ellipse(241, 196, 172, 156, 0, 0, TAU);
+  ctx.fill('evenodd');
+  ctx.strokeStyle = 'rgba(190,132,14,0.55)'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.ellipse(241, 178, 204, 188, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.ellipse(241, 178, 184, 168, 0, Math.PI * 1.14, Math.PI * 1.5); ctx.stroke();
+  ctx.restore();
+}
+
+function wardDrawRaincoat(ctx, yaw) {
+  ctx.save();
+  var gc = ctx.createLinearGradient(0, 320, 0, 620);
+  gc.addColorStop(0, 'rgba(255,242,158,0.88)');
+  gc.addColorStop(0.5, 'rgba(255,224,90,0.86)');
+  gc.addColorStop(1, 'rgba(240,184,44,0.90)');
+  ctx.fillStyle = gc;
+  // 소매 (윙 위를 살짝 덮는 나팔 소매)
+  ctx.beginPath(); ctx.moveTo(112, 348); ctx.quadraticCurveTo(48, 400, 42, 486); ctx.quadraticCurveTo(88, 504, 118, 472); ctx.quadraticCurveTo(120, 400, 142, 352); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(370, 348); ctx.quadraticCurveTo(434, 400, 440, 486); ctx.quadraticCurveTo(394, 504, 364, 472); ctx.quadraticCurveTo(362, 400, 340, 352); ctx.closePath(); ctx.fill();
+  // 몸통
+  ctx.beginPath();
+  ctx.moveTo(126, 322);
+  ctx.quadraticCurveTo(78, 380, 66, 470);
+  ctx.quadraticCurveTo(52, 548, 70, 606);
+  ctx.quadraticCurveTo(150, 626, 241, 622);
+  ctx.quadraticCurveTo(332, 626, 412, 606);
+  ctx.quadraticCurveTo(430, 548, 416, 470);
+  ctx.quadraticCurveTo(404, 380, 356, 322);
+  ctx.quadraticCurveTo(300, 352, 241, 352);
+  ctx.quadraticCurveTo(182, 352, 126, 322);
+  ctx.closePath();
+  ctx.fill();
+  // 테두리
+  ctx.strokeStyle = 'rgba(186,128,14,0.5)'; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(126, 322);
+  ctx.quadraticCurveTo(78, 380, 66, 470);
+  ctx.quadraticCurveTo(52, 548, 70, 606);
+  ctx.quadraticCurveTo(150, 626, 241, 622);
+  ctx.quadraticCurveTo(332, 626, 412, 606);
+  ctx.quadraticCurveTo(430, 548, 416, 470);
+  ctx.quadraticCurveTo(404, 380, 356, 322);
+  ctx.stroke();
+  // 번들번들 광택
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.beginPath(); ctx.ellipse(150, 420, 20, 64, 0.16, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(120, 512, 10, 44, 0.12, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(332, 426, 14, 56, -0.16, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.32)';
+  ctx.beginPath(); ctx.ellipse(86, 420, 8, 40, 0.2, 0, TAU); ctx.fill();
+  // 앞 여밈선 + 단추
+  ctx.strokeStyle = 'rgba(196,134,12,0.6)'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(241, 352); ctx.lineTo(241, 620); ctx.stroke();
+  for (var i = 0; i < 4; i++) {
+    var by = 392 + i * 60;
+    ctx.fillStyle = '#fffdf0'; ctx.strokeStyle = '#c98f12'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(241, by, 11, 0, TAU); ctx.fill(); ctx.stroke();
+  }
+  // 주머니 입구
+  ctx.strokeStyle = 'rgba(180,120,10,0.5)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(120, 512); ctx.quadraticCurveTo(156, 540, 190, 520); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(292, 520); ctx.quadraticCurveTo(326, 540, 362, 512); ctx.stroke();
+  // 밑단 주름
+  ctx.strokeStyle = 'rgba(176,116,10,0.35)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(76, 592); ctx.quadraticCurveTo(160, 612, 241, 608); ctx.quadraticCurveTo(322, 612, 406, 592); ctx.stroke();
+  ctx.restore();
+}
+
+function wardDrawPuffer(ctx, yaw) {
+  ctx.save();
+  var gp = ctx.createLinearGradient(0, 316, 0, 610);
+  gp.addColorStop(0, '#ffd6e0'); gp.addColorStop(0.45, '#ff9db6'); gp.addColorStop(1, '#e66892');
+  ctx.fillStyle = gp;
+  // 몽글몽글 소매 퍼프
+  for (var sd = -1; sd <= 1; sd += 2) {
+    var sx = 241 + sd * 162;
+    ctx.beginPath(); ctx.ellipse(sx, 424, 76, 98, sd * 0.14, 0, TAU); ctx.fill();
+  }
+  // 몸통
+  ctx.beginPath();
+  ctx.moveTo(140, 318);
+  ctx.quadraticCurveTo(66, 356, 54, 452);
+  ctx.quadraticCurveTo(42, 552, 66, 606);
+  ctx.quadraticCurveTo(150, 624, 241, 620);
+  ctx.quadraticCurveTo(332, 624, 416, 606);
+  ctx.quadraticCurveTo(440, 552, 428, 452);
+  ctx.quadraticCurveTo(416, 356, 342, 318);
+  ctx.quadraticCurveTo(241, 348, 140, 318);
+  ctx.closePath(); ctx.fill();
+  // 퀼팅 주름 (몽글몽글 가로 줄)
+  var ribs = [396, 456, 516, 574];
+  for (var i = 0; i < ribs.length; i++) {
+    var ry = ribs[i];
+    ctx.strokeStyle = 'rgba(150,44,86,0.40)'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(64, ry);
+    ctx.quadraticCurveTo(152, ry + 26, 241, ry + 18);
+    ctx.quadraticCurveTo(330, ry + 26, 418, ry);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,240,246,0.42)'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(96, ry - 17); ctx.quadraticCurveTo(168, ry - 2, 241, ry - 7); ctx.quadraticCurveTo(314, ry - 2, 386, ry - 17); ctx.stroke();
+  }
+  // 소매 주름
+  ctx.strokeStyle = 'rgba(150,44,86,0.34)'; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(46, 404); ctx.quadraticCurveTo(112, 426, 126, 398); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(436, 404); ctx.quadraticCurveTo(370, 426, 356, 398); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(46, 474); ctx.quadraticCurveTo(112, 496, 128, 468); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(436, 474); ctx.quadraticCurveTo(370, 496, 354, 468); ctx.stroke();
+  // 목 둥근 털 카라
+  ctx.fillStyle = '#ffeef3'; ctx.strokeStyle = '#f3a8c0'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.ellipse(241, 340, 112, 26, 0, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(226,130,164,0.5)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(241, 340, 82, 15, 0, 0.15, Math.PI - 0.15); ctx.stroke();
+  // 반짝 지퍼
+  var gz = ctx.createLinearGradient(233, 0, 249, 0);
+  gz.addColorStop(0, '#9aa7b8'); gz.addColorStop(0.5, '#f6f9ff'); gz.addColorStop(1, '#8b98aa');
+  ctx.strokeStyle = gz; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(241, 358); ctx.lineTo(241, 616); ctx.stroke();
+  ctx.strokeStyle = 'rgba(60,70,90,0.45)'; ctx.lineWidth = 3;
+  for (var ty = 382; ty <= 606; ty += 16) { ctx.beginPath(); ctx.moveTo(234, ty); ctx.lineTo(248, ty); ctx.stroke(); }
+  // 지퍼 당김쇠
+  ctx.fillStyle = '#ffd86b'; ctx.strokeStyle = '#c9982a'; ctx.lineWidth = 4;
+  wardRR(ctx, 228, 360, 26, 40, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#c9982a'; ctx.beginPath(); ctx.arc(241, 386, 5, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+
+function wardDrawTshirt(ctx, yaw) {
+  var facing = Math.cos(yaw || 0);
+  ctx.save();
+  var gt = ctx.createLinearGradient(0, 330, 0, 600);
+  gt.addColorStop(0, '#d8f8f2'); gt.addColorStop(0.5, '#96e3d5'); gt.addColorStop(1, '#63c7b8');
+  ctx.fillStyle = gt;
+  ctx.beginPath();
+  ctx.moveTo(196, 330);
+  ctx.quadraticCurveTo(241, 374, 286, 330);
+  ctx.quadraticCurveTo(320, 338, 350, 352);
+  ctx.lineTo(462, 430);
+  ctx.quadraticCurveTo(452, 470, 424, 502);
+  ctx.lineTo(372, 460);
+  ctx.quadraticCurveTo(392, 520, 392, 584);
+  ctx.quadraticCurveTo(241, 602, 90, 584);
+  ctx.quadraticCurveTo(90, 520, 110, 460);
+  ctx.lineTo(58, 502);
+  ctx.quadraticCurveTo(30, 470, 20, 430);
+  ctx.lineTo(132, 352);
+  ctx.quadraticCurveTo(162, 338, 196, 330);
+  ctx.closePath();
+  ctx.fill();
+  // 목선 밴드
+  ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(196, 332); ctx.quadraticCurveTo(241, 376, 286, 332); ctx.stroke();
+  // 소매 · 밑단 밴드
+  ctx.strokeStyle = 'rgba(40,130,118,0.35)'; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(456, 436); ctx.quadraticCurveTo(444, 470, 420, 496); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(26, 436); ctx.quadraticCurveTo(38, 470, 62, 496); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(94, 570); ctx.quadraticCurveTo(241, 588, 388, 570); ctx.stroke();
+  // 부드러운 주름
+  ctx.strokeStyle = 'rgba(36,120,110,0.22)'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(140, 430); ctx.quadraticCurveTo(168, 486, 148, 556); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(340, 430); ctx.quadraticCurveTo(316, 486, 336, 556); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(196, 392); ctx.quadraticCurveTo(180, 450, 186, 520); ctx.stroke();
+  // 가슴 무늬 (별 + 하트) — 앞모습일 때만
+  if (facing > -0.15) {
+    ctx.fillStyle = '#ffe14d'; wardStar(ctx, 241, 458, 30, 14);
+    drawHeartShape(ctx, 292, 486, 22, '#ff7ea8');
+  }
+  ctx.restore();
+}
+
+function wardDrawKinderHat(ctx, yaw) {
+  // 끈 (귀 옆 → 턱 아래)
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(190,120,10,0.85)'; ctx.lineWidth = 13;
+  ctx.beginPath(); ctx.moveTo(112, 150); ctx.quadraticCurveTo(92, 300, 190, 332); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(370, 150); ctx.quadraticCurveTo(390, 300, 292, 332); ctx.stroke();
+  ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(112, 150); ctx.quadraticCurveTo(92, 300, 190, 332); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(370, 150); ctx.quadraticCurveTo(390, 300, 292, 332); ctx.stroke();
+  ctx.fillStyle = '#fff7d6'; ctx.strokeStyle = '#d79a13'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(241, 336, 14, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.restore();
+
+  // 돔 (크라운)
+  ctx.save();
+  var gd = ctx.createLinearGradient(0, -50, 0, 120);
+  gd.addColorStop(0, '#fff0a0'); gd.addColorStop(0.45, '#ffd23f'); gd.addColorStop(1, '#f2a316');
+  ctx.fillStyle = gd;
+  ctx.beginPath();
+  ctx.moveTo(96, 110);
+  ctx.bezierCurveTo(88, 4, 160, -46, 241, -46);
+  ctx.bezierCurveTo(322, -46, 394, 4, 386, 110);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(196,126,10,0.5)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(241, -44); ctx.quadraticCurveTo(206, 20, 196, 108); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(241, -44); ctx.quadraticCurveTo(276, 20, 286, 108); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.beginPath(); ctx.ellipse(178, 22, 44, 20, -0.5, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ffcf3a'; ctx.strokeStyle = '#d79a13'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(241, -46, 11, 0, TAU); ctx.fill(); ctx.stroke();
+
+  // 반짝이는 챙
+  var gb = ctx.createLinearGradient(0, 86, 0, 148);
+  gb.addColorStop(0, '#ffe98a'); gb.addColorStop(0.55, '#ffc72e'); gb.addColorStop(1, '#e08f0c');
+  ctx.fillStyle = gb;
+  ctx.beginPath(); ctx.ellipse(241, 112, 172, 36, 0, 0, TAU); ctx.fill();
+  ctx.strokeStyle = 'rgba(150,90,6,0.55)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(241, 112, 172, 36, 0, 0.06, Math.PI - 0.06); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.62)';
+  ctx.beginPath(); ctx.ellipse(198, 100, 96, 9, -0.04, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.beginPath(); ctx.ellipse(300, 106, 40, 5, 0.04, 0, TAU); ctx.fill();
+
+  // 앞 배지 (별)
+  ctx.fillStyle = '#fffdf2'; ctx.strokeStyle = '#e0a313'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(241, 50, 25, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ff5d95';
+  wardStar(ctx, 241, 50, 16, 7.5);
+  ctx.restore();
+}
+
+function wardDrawUmbrella(ctx, yaw) {
+  ctx.save();
+  var cx = 241, baseY = -8, apex = -196;
+  var gc = ctx.createLinearGradient(0, apex, 0, baseY + 20);
+  gc.addColorStop(0, '#c9f0ff'); gc.addColorStop(0.45, '#7cc6f7'); gc.addColorStop(1, '#3f8fdc');
+  ctx.fillStyle = gc;
+  ctx.beginPath();
+  ctx.moveTo(34, baseY);
+  ctx.bezierCurveTo(34, -150, 130, apex, cx, apex);
+  ctx.bezierCurveTo(352, apex, 448, -150, 448, baseY);
+  var n = 5, x0 = 448, x1 = 34, step = (x1 - x0) / n;
+  for (var i = 0; i < n; i++) {
+    var xs = x0 + step * i, xe = x0 + step * (i + 1);
+    ctx.quadraticCurveTo((xs + xe) / 2, baseY + 26, xe, baseY);
+  }
+  ctx.closePath(); ctx.fill();
+  // 갈비대
+  ctx.strokeStyle = 'rgba(28,92,170,0.5)'; ctx.lineWidth = 5;
+  var joints = [117, 200, 283, 365];
+  for (var j = 0; j < joints.length; j++) {
+    ctx.beginPath(); ctx.moveTo(cx, apex + 8); ctx.quadraticCurveTo(cx + (joints[j] - cx) * 0.74, -120, joints[j], baseY + 8); ctx.stroke();
+  }
+  // 광택
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.beginPath(); ctx.ellipse(168, -120, 58, 22, -0.5, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.3)';
+  ctx.beginPath(); ctx.ellipse(330, -92, 26, 10, 0.45, 0, TAU); ctx.fill();
+  // 꼭지
+  ctx.fillStyle = '#ffd86b'; ctx.strokeStyle = '#c9982a'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(cx, apex - 10, 11, 0, TAU); ctx.fill(); ctx.stroke();
+  // 손잡이 대 (오른쪽 날개로 잡은 것처럼 · 캐노피 밑에서 시작)
+  ctx.strokeStyle = 'rgba(60,80,110,0.55)'; ctx.lineWidth = 13; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(398, 14); ctx.lineTo(444, 420); ctx.stroke();
+  ctx.strokeStyle = '#e8eef6'; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(398, 14); ctx.lineTo(444, 420); ctx.stroke();
+  // J 자루 (분홍 반짝)
+  ctx.strokeStyle = 'rgba(160,60,100,0.55)'; ctx.lineWidth = 18;
+  ctx.beginPath(); ctx.moveTo(444, 414); ctx.quadraticCurveTo(452, 492, 380, 486); ctx.stroke();
+  ctx.strokeStyle = '#ff8fb5'; ctx.lineWidth = 12;
+  ctx.beginPath(); ctx.moveTo(444, 414); ctx.quadraticCurveTo(452, 492, 380, 486); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(441, 424); ctx.quadraticCurveTo(446, 474, 398, 478); ctx.stroke();
+  // 머리 위 옅은 그늘
+  ctx.fillStyle = 'rgba(20,30,60,0.10)';
+  ctx.beginPath(); ctx.ellipse(241, 54, 150, 40, 0, 0, TAU); ctx.fill();
+  // 빗방울 톡톡
+  ctx.fillStyle = 'rgba(160,220,255,0.95)';
+  var dr = [[66, 46, 7], [118, 88, 5], [408, 70, 6], [372, 116, 4]];
+  for (var d = 0; d < dr.length; d++) {
+    var dx = dr[d][0], dy = dr[d][1], rr = dr[d][2];
+    ctx.beginPath(); ctx.moveTo(dx, dy - rr * 1.6);
+    ctx.quadraticCurveTo(dx + rr, dy, dx, dy + rr);
+    ctx.quadraticCurveTo(dx - rr, dy, dx, dy - rr * 1.6);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* 옷 뒤판 (머리 뒤 후드 등) — 스프라이트보다 먼저 */
+function drawPenguinOutfitBack(ctx, S, PH, PW, yaw) {
+  if (typeof WARD === 'undefined' || !WARD) return;
+  var k = PH / 720;
+  if (WARD.body === 'raincoat') {
+    ctx.save();
+    wardXform(ctx, k, yaw);
+    wardDrawHood(ctx);
+    ctx.restore();
+  }
+}
+/* 옷 앞판 — 스프라이트 위에 (모자 · 옷 · 우산 겹쳐 입기) */
+function drawPenguinOutfitFront(ctx, S, PH, PW, yaw) {
+  if (typeof WARD === 'undefined' || !WARD) return;
+  if (!WARD.hat && !WARD.body && !WARD.umb) return;
+  var k = PH / 720;
+  ctx.save();
+  wardXform(ctx, k, yaw);
+  if (WARD.body === 'raincoat') wardDrawRaincoat(ctx, yaw);
+  else if (WARD.body === 'puffer') wardDrawPuffer(ctx, yaw);
+  else if (WARD.body === 'tshirt') wardDrawTshirt(ctx, yaw);
+  if (WARD.hat === 'kinder_hat') wardDrawKinderHat(ctx, yaw);
+  if (WARD.umb === 'umbrella') wardDrawUmbrella(ctx, yaw);
+  ctx.restore();
+}
+
+/* =====================================================================
+   🖼 옷장 트레이 아이콘 (120×120 캔버스에 옷 하나씩 3D 느낌으로)
+   ===================================================================== */
+function drawWardIcon(ctx, kind, w, h) {
+  w = w || 120; h = h || 120;
+  var sc = Math.min(w, h) / 100;
+  ctx.save();
+  ctx.clearRect(0, 0, w, h);
+  ctx.translate((w - 100 * sc) / 2, (h - 100 * sc) / 2);
+  ctx.scale(sc, sc);
+  ctx.lineJoin = 'round';
+  if (kind === 'kinder_hat') {
+    var g = ctx.createLinearGradient(0, 8, 0, 58);
+    g.addColorStop(0, '#fff0a0'); g.addColorStop(0.5, '#ffd23f'); g.addColorStop(1, '#f2a316');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(16, 56); ctx.bezierCurveTo(14, 16, 34, 8, 50, 8); ctx.bezierCurveTo(66, 8, 86, 16, 84, 56); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(196,126,10,0.5)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(50, 10); ctx.quadraticCurveTo(40, 30, 38, 54); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(50, 10); ctx.quadraticCurveTo(60, 30, 62, 54); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(34, 28, 10, 5, -0.5, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#ffcf3a'; ctx.strokeStyle = '#d79a13'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(50, 8, 5, 0, TAU); ctx.fill(); ctx.stroke();
+    var gb = ctx.createLinearGradient(0, 50, 0, 78);
+    gb.addColorStop(0, '#ffe98a'); gb.addColorStop(0.55, '#ffc72e'); gb.addColorStop(1, '#e08f0c');
+    ctx.fillStyle = gb; ctx.beginPath(); ctx.ellipse(50, 58, 44, 12, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(150,90,6,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(50, 58, 44, 12, 0, 0, Math.PI); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.62)'; ctx.beginPath(); ctx.ellipse(40, 55, 24, 3, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#fffdf2'; ctx.strokeStyle = '#e0a313'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(50, 34, 9, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ff5d95'; wardStar(ctx, 50, 34, 6, 2.6);
+    ctx.strokeStyle = '#ffc93c'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(20, 64); ctx.quadraticCurveTo(24, 90, 50, 94); ctx.quadraticCurveTo(76, 90, 80, 64); ctx.stroke();
+  } else if (kind === 'raincoat') {
+    // 후드 링
+    var gh = ctx.createLinearGradient(0, 8, 0, 56);
+    gh.addColorStop(0, '#fff6b4'); gh.addColorStop(0.6, '#ffe264'); gh.addColorStop(1, '#f6c43c');
+    ctx.fillStyle = gh;
+    ctx.beginPath(); ctx.ellipse(50, 32, 27, 25, 0, 0, TAU); ctx.ellipse(50, 35, 18, 16, 0, 0, TAU); ctx.fill('evenodd');
+    // 코트
+    var gc = ctx.createLinearGradient(0, 48, 0, 94);
+    gc.addColorStop(0, '#fff29e'); gc.addColorStop(0.5, '#ffe05a'); gc.addColorStop(1, '#f0b82c');
+    ctx.fillStyle = gc;
+    ctx.beginPath();
+    ctx.moveTo(32, 50); ctx.quadraticCurveTo(18, 62, 18, 90); ctx.quadraticCurveTo(50, 98, 82, 90);
+    ctx.quadraticCurveTo(82, 62, 68, 50); ctx.quadraticCurveTo(50, 58, 32, 50); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(186,128,14,0.55)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(32, 50); ctx.quadraticCurveTo(18, 62, 18, 90); ctx.quadraticCurveTo(50, 98, 82, 90); ctx.quadraticCurveTo(82, 62, 68, 50); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(31, 66, 4, 12, 0.15, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(70, 68, 3, 10, -0.15, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(196,134,12,0.6)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(50, 54); ctx.lineTo(50, 94); ctx.stroke();
+    for (var i = 0; i < 3; i++) {
+      ctx.fillStyle = '#fffdf0'; ctx.strokeStyle = '#c98f12'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(50, 62 + i * 12, 3, 0, TAU); ctx.fill(); ctx.stroke();
+    }
+  } else if (kind === 'umbrella') {
+    var gu = ctx.createLinearGradient(0, 8, 0, 52);
+    gu.addColorStop(0, '#c9f0ff'); gu.addColorStop(0.45, '#7cc6f7'); gu.addColorStop(1, '#3f8fdc');
+    ctx.fillStyle = gu;
+    ctx.beginPath();
+    ctx.moveTo(8, 50); ctx.bezierCurveTo(8, 22, 30, 8, 50, 8); ctx.bezierCurveTo(70, 8, 92, 22, 92, 50);
+    ctx.quadraticCurveTo(80, 56, 68, 50); ctx.quadraticCurveTo(59, 56, 50, 50); ctx.quadraticCurveTo(41, 56, 32, 50); ctx.quadraticCurveTo(20, 56, 8, 50);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(28,92,170,0.5)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(50, 10); ctx.quadraticCurveTo(38, 28, 32, 50); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(50, 10); ctx.quadraticCurveTo(62, 28, 68, 50); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.ellipse(34, 26, 10, 4, -0.5, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#ffd86b'; ctx.strokeStyle = '#c9982a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(50, 6, 4, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(60,80,110,0.5)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(50, 48); ctx.lineTo(50, 84); ctx.stroke();
+    ctx.strokeStyle = '#e8eef6'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(50, 48); ctx.lineTo(50, 84); ctx.stroke();
+    ctx.strokeStyle = 'rgba(160,60,100,0.5)'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(50, 84); ctx.quadraticCurveTo(52, 96, 38, 92); ctx.stroke();
+    ctx.strokeStyle = '#ff8fb5'; ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.moveTo(50, 84); ctx.quadraticCurveTo(52, 96, 38, 92); ctx.stroke();
+    ctx.fillStyle = 'rgba(140,205,255,0.95)';
+    ctx.beginPath(); ctx.ellipse(80, 66, 3, 5, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(18, 70, 2.5, 4, 0, 0, TAU); ctx.fill();
+  } else if (kind === 'puffer') {
+    var gp = ctx.createLinearGradient(0, 12, 0, 92);
+    gp.addColorStop(0, '#ffd6e0'); gp.addColorStop(0.45, '#ff9db6'); gp.addColorStop(1, '#e66892');
+    ctx.fillStyle = gp;
+    ctx.beginPath(); ctx.ellipse(20, 52, 12, 20, -0.14, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(80, 52, 12, 20, 0.14, 0, TAU); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(30, 16); ctx.quadraticCurveTo(12, 26, 14, 52); ctx.quadraticCurveTo(12, 78, 20, 90);
+    ctx.quadraticCurveTo(50, 96, 80, 90); ctx.quadraticCurveTo(88, 78, 86, 52); ctx.quadraticCurveTo(88, 26, 70, 16);
+    ctx.quadraticCurveTo(50, 24, 30, 16); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(150,44,86,0.4)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    for (var r = 0; r < 3; r++) {
+      var ry = 38 + r * 18;
+      ctx.beginPath(); ctx.moveTo(18, ry); ctx.quadraticCurveTo(50, ry + 7, 82, ry); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(255,240,246,0.5)'; ctx.lineWidth = 3;
+    for (var r2 = 0; r2 < 3; r2++) {
+      var ry2 = 32 + r2 * 18;
+      ctx.beginPath(); ctx.moveTo(30, ry2); ctx.quadraticCurveTo(50, ry2 + 4, 70, ry2); ctx.stroke();
+    }
+    ctx.fillStyle = '#ffeef3'; ctx.strokeStyle = '#f3a8c0'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(50, 18, 24, 8, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#c3cedd'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(50, 24); ctx.lineTo(50, 92); ctx.stroke();
+    ctx.fillStyle = '#ffd86b'; ctx.strokeStyle = '#c9982a'; ctx.lineWidth = 2;
+    wardRR(ctx, 45, 26, 10, 14, 3); ctx.fill(); ctx.stroke();
+  } else if (kind === 'tshirt') {
+    var gt = ctx.createLinearGradient(0, 18, 0, 92);
+    gt.addColorStop(0, '#d8f8f2'); gt.addColorStop(0.5, '#96e3d5'); gt.addColorStop(1, '#63c7b8');
+    ctx.fillStyle = gt;
+    ctx.beginPath();
+    ctx.moveTo(36, 20); ctx.quadraticCurveTo(50, 32, 64, 20); ctx.quadraticCurveTo(74, 22, 80, 26);
+    ctx.lineTo(94, 46); ctx.quadraticCurveTo(90, 56, 82, 60); ctx.lineTo(74, 50);
+    ctx.quadraticCurveTo(78, 66, 76, 88); ctx.quadraticCurveTo(50, 94, 24, 88);
+    ctx.quadraticCurveTo(22, 66, 26, 50); ctx.lineTo(18, 60); ctx.quadraticCurveTo(10, 56, 6, 46);
+    ctx.lineTo(20, 26); ctx.quadraticCurveTo(26, 22, 36, 20); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(36, 21); ctx.quadraticCurveTo(50, 33, 64, 21); ctx.stroke();
+    ctx.strokeStyle = 'rgba(40,130,118,0.35)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(93, 46); ctx.lineTo(82, 60); ctx.moveTo(7, 46); ctx.lineTo(18, 60); ctx.stroke();
+    ctx.strokeStyle = 'rgba(36,120,110,0.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(34, 48); ctx.quadraticCurveTo(38, 64, 34, 82); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(66, 48); ctx.quadraticCurveTo(62, 64, 66, 82); ctx.stroke();
+    ctx.fillStyle = '#ffe14d'; wardStar(ctx, 50, 52, 12, 5.5);
+    drawHeartShape(ctx, 64, 62, 11, '#ff7ea8');
+  }
+  ctx.restore();
+}
+
+/* ---------- 초기화 ---------- */
+function initWard() {
+  if (WARD.loaded) return;
+  WARD.loaded = true;
+  wardLoadSaved();
+  if (DOM.wardClose) DOM.wardClose.addEventListener('click', function () { unlockAudio(); wardTrayClose(); });
+  if (DOM.wardClear) DOM.wardClear.addEventListener('click', function () { unlockAudio(); wardClear(false); });
+  for (var i = 0; i < WARD_ITEM_IDS.length; i++) {
+    var row = WARD_ITEM_IDS[i];
+    var itemEl = DOM[row[0]];
+    if (itemEl) wardBindItem(itemEl, row[2]);
+    var cv = DOM[row[1]];
+    if (cv && cv.getContext) {
+      var c = cv.getContext('2d');
+      if (c) { try { drawWardIcon(c, row[2], cv.width || 120, cv.height || 120); } catch (e) {} }
+    }
+  }
+  wardRefreshUI();
+}
+
+
+/* ===== shape.js ===== */
+/* =====================================================================
+   📐 오프라인 모양·모서리 감지 — 카메라 영상의 64×48 밝기 격자만으로
+   · 높은 수평 모서리(책상·상자 끝) → 폴짝 올라가 두리번! "여긴 높다! 구구!"
+   · 길쭉하고 가는 막대 모양(연필·젓가락·자) → 다가가 날개로 톡톡! "구....? 이거 뭐야?"
+   ※ 물건 이름은 몰라요(정확한 인식 아님) · 전부 기기 안에서 · 네트워크 없음
+   ===================================================================== */
+var SHAPE = {
+  on: true, acc: 0, interval: 0.45, analysis: 0,
+  ledgeHit: 0, stickHit: 0, ledgeCool: 4.5, stickCool: 6,
+  lastKind: 'none', lastLedge: null, lastStick: null, ledgeScreen: null,
+  edge: { on: false, t: 0, phase: 'none', baseOffY: 0, deltaY: 0, x: 0, y: 0, peekDir: 1, peekT: 0, said: false, hopTop: 0, hopSfx: false },
+  poke: { on: false, t: 0, phase: 'none', x: 0, y: 0, side: 1, pokes: 0, pokeT: -9, said: false, baseOffX: 0, targetOffX: 0, reach: 0, tapNow: false },
+  edgePlays: 0, stickPokes: 0
+};
+var SHAPE_LEDGE_CAP = '여긴 높다! 구구!';
+var SHAPE_STICK_CAP = '구....? 이거 뭐야?';
+var SHAPE_LEDGE_MIN = 22, SHAPE_LEDGE_CONTRAST = 18, SHAPE_LEDGE_COVER = 0.36;
+var SHAPE_STICK_EDGE = 34, SHAPE_STICK_ASPECT = 4.0, SHAPE_STICK_MINLEN = 10;
+var SHAPE_LEDGE_T_HOP = 0.34, SHAPE_LEDGE_T_PEEK = 1.55, SHAPE_LEDGE_T_DOWN = 0.30;
+var SHAPE_LEDGE_COOL = 26, SHAPE_STICK_COOL = 24;
+
+/* ---------- 64×48 밝기 격자 분석: 수평 모서리 + 길쭉한 막대 ---------- */
+function shapeAnalyzeLuma(cur, MW, MH) {
+  MW = MW || HAND.MW; MH = MH || HAND.MH;
+  var out = { ledge: null, stick: null };
+  var n = MW * MH;
+  if (!cur || cur.length !== n) return out;
+  var mag = (SHAPE._mag && SHAPE._mag.length === n) ? SHAPE._mag : (SHAPE._mag = new Float32Array(n));
+  var y, x, i;
+  for (y = 0; y < MH; y++) {
+    var yu = (y > 0 ? y - 1 : y) * MW, yd = (y < MH - 1 ? y + 1 : y) * MW, yc = y * MW;
+    for (x = 0; x < MW; x++) {
+      var xl = x > 0 ? x - 1 : x, xr = x < MW - 1 ? x + 1 : x;
+      var gx = cur[yc + xr] - cur[yc + xl];
+      var gy = cur[yd + x] - cur[yu + x];
+      if (gx < 0) gx = -gx;
+      if (gy < 0) gy = -gy;
+      mag[yc + x] = gx + gy;
+    }
+  }
+
+  /* ── 1) 높은 수평 모서리 (책상·상자 윗면 끝) ── */
+  var best = null;
+  for (y = 2; y < MH - 2; y++) {
+    var sum = 0, cov = 0;
+    var ru = (y - 1) * MW, rd = (y + 1) * MW;
+    for (x = 2; x < MW - 2; x++) {
+      var d = cur[rd + x] - cur[ru + x];
+      if (d < 0) d = -d;
+      sum += d;
+      if (d > 16) cov++;
+    }
+    var nn = MW - 4;
+    var sc = sum / nn, cover = cov / nn;
+    if (sc >= SHAPE_LEDGE_MIN && cover >= SHAPE_LEDGE_COVER) {
+      if (!best || sc > best.score) best = { y: y, score: sc, cover: cover };
+    }
+  }
+  if (best) {
+    var upS = 0, upN = 0, dnS = 0, dnN = 0, yy, xx;
+    for (yy = Math.max(0, best.y - 6); yy < best.y; yy++) for (xx = 4; xx < MW - 4; xx++) { upS += cur[yy * MW + xx]; upN++; }
+    for (yy = best.y + 1; yy <= Math.min(MH - 1, best.y + 6); yy++) for (xx = 4; xx < MW - 4; xx++) { dnS += cur[yy * MW + xx]; dnN++; }
+    var contrast = Math.abs((upS / Math.max(1, upN)) - (dnS / Math.max(1, dnN)));
+    if (contrast >= SHAPE_LEDGE_CONTRAST) {
+      out.ledge = { y: best.y, cx: MW / 2, cy: best.y, score: best.score, cover: best.cover, contrast: contrast };
+    }
+  }
+
+  /* ── 2) 길쭉하고 가는 막대 모양 (연필·젓가락·자) ── */
+  var seen = (SHAPE._seen && SHAPE._seen.length === n) ? SHAPE._seen : (SHAPE._seen = new Uint8Array(n));
+  for (i = 0; i < n; i++) seen[i] = 0;
+  var stack = SHAPE._stack || (SHAPE._stack = new Int16Array(n));
+  var pix = SHAPE._pix || (SHAPE._pix = new Int16Array(n));
+  var bestStick = null;
+  for (i = 0; i < n; i++) {
+    if (seen[i] || mag[i] < SHAPE_STICK_EDGE) continue;
+    var sp = 0, pc = 0;
+    stack[sp++] = i; seen[i] = 1;
+    var sx = 0, sy = 0, minx = MW, maxx = -1, miny = MH, maxy = -1;
+    while (sp > 0) {
+      var p = stack[--sp];
+      pix[pc++] = p;
+      var px = p % MW, py = (p / MW) | 0;
+      sx += px; sy += py;
+      if (px < minx) minx = px;
+      if (px > maxx) maxx = px;
+      if (py < miny) miny = py;
+      if (py > maxy) maxy = py;
+      for (var dy = -1; dy <= 1; dy++) {
+        for (var dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          var nx = px + dx, ny = py + dy;
+          if (nx < 0 || ny < 0 || nx >= MW || ny >= MH) continue;
+          var q = ny * MW + nx;
+          if (!seen[q] && mag[q] >= SHAPE_STICK_EDGE) { seen[q] = 1; stack[sp++] = q; }
+        }
+      }
+    }
+    var bw = maxx - minx + 1, bh = maxy - miny + 1;
+    var major = Math.max(bw, bh), minor = Math.min(bw, bh);
+    if (pc < 12 || major < SHAPE_STICK_MINLEN) continue;
+    if (major > MW * 0.82) continue;     /* 화면 가득 찬 선은 모서리이지 막대가 아님 */
+    if (minor > major * 0.62) continue;  /* 둥글둥글한 덩어리는 막대가 아님 */
+    if (pc > major * 6) continue;        /* 너무 두툼하면 막대가 아님 */
+    /* 주축 분산(PCA) — 비스듬한 막대도 길쭉함을 제대로 잡는다 */
+    var mcx = sx / pc, mcy = sy / pc;
+    var sxx = 0, syy = 0, sxy = 0;
+    for (var k2 = 0; k2 < pc; k2++) {
+      var pp = pix[k2], qx = (pp % MW) - mcx, qy = ((pp / MW) | 0) - mcy;
+      sxx += qx * qx; syy += qy * qy; sxy += qx * qy;
+    }
+    sxx /= pc; syy /= pc; sxy /= pc;
+    var tr = sxx + syy, det = sxx * syy - sxy * sxy;
+    var disc = Math.sqrt(Math.max(0, tr * tr / 4 - det));
+    var l1 = tr / 2 + disc, l2 = Math.max(0.05, tr / 2 - disc);
+    var elong = Math.sqrt(l1 / l2);
+    if (elong < SHAPE_STICK_ASPECT) continue;
+    var ang = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+    var cand = { cx: mcx, cy: mcy, major: major, minor: minor, aspect: elong, elong: elong, angle: ang, count: pc };
+    if (!bestStick || cand.aspect * cand.major > bestStick.aspect * bestStick.major) bestStick = cand;
+  }
+  out.stick = bestStick;
+  return out;
+}
+
+/* ---------- 지금 구구가가가 모양·모서리 놀이를 해도 되는지 ---------- */
+function shapeCuriousOk() {
+  if (typeof AR === 'undefined' || !AR || !AR.active || AR.mode !== 'video' || AR.scanning) return false;
+  if (typeof pengVisible !== 'function' || !pengVisible()) return false;
+  if (P.air || P.held || P.lying || P.lieAnim > 0.05 || P.onBed) return false;
+  if (st.pending || st.fade > 0.06 || st.povGugu) return false;
+  if (st.ptr.down) return false;
+  if (SHAPE.edge.on || SHAPE.poke.on) return false;
+  if (typeof ARW !== 'undefined' && ARW && ARW.active) return false;
+  if (typeof WARD !== 'undefined' && WARD && WARD.drag) return false;
+  if (typeof idleAllowed === 'function' && !idleAllowed()) return false;
+  if (P.idle && (P.idle.st === 'sit_doze' || (P.idle.doze || 0) > 0.04)) return false;
+  return true;
+}
+
+/* ---------- 실시간 카메라 프레임(64×48)에서 모양·모서리 찾기 ---------- */
+function shapeSample(cur, mp) {
+  if (!SHAPE.on) return;
+  if (typeof AR === 'undefined' || !AR || !AR.active || AR.mode !== 'video') return;
+  if (AR.scanning) return;
+  if (typeof HAND !== 'undefined' && HAND && HAND.panActive) { SHAPE.acc = 0; return; }
+  SHAPE.acc += (HAND.interval || 0.095);
+  if (SHAPE.acc < SHAPE.interval) return;
+  SHAPE.acc = 0;
+  var res = shapeAnalyzeLuma(cur, HAND.MW, HAND.MH);
+  SHAPE.analysis++;
+  SHAPE.lastLedge = res.ledge || null;
+  SHAPE.lastStick = res.stick ? { cx: res.stick.cx, cy: res.stick.cy, aspect: res.stick.aspect, major: res.stick.major, angle: res.stick.angle } : null;
+  SHAPE.lastKind = res.ledge ? 'ledge' : (res.stick ? 'stick' : 'none');
+  if (res.ledge) {
+    var sp = handSampleToScreen(res.ledge.cx, res.ledge.cy, mp);
+    SHAPE.ledgeScreen = { x: sp.x, y: sp.y, row: res.ledge.y };
+    var Fl = (typeof pengFx === 'function') ? pengFx() : null;
+    var above = !Fl || sp.y < Fl.oy + 0.22 * Fl.S;   /* 발보다 한참 아래의 선은 안 본다 */
+    SHAPE.ledgeHit++;
+    if (above && SHAPE.ledgeHit >= 2 && SHAPE.ledgeCool <= 0 && shapeCuriousOk()) {
+      SHAPE.ledgeHit = 0;
+      shapeEdgePlay({ x: clamp(sp.x, st.W * 0.2, st.W * 0.8), y: sp.y });
+    }
+  } else if (SHAPE.ledgeHit > 0) SHAPE.ledgeHit--;
+  if (res.stick) {
+    var sp2 = handSampleToScreen(res.stick.cx, res.stick.cy, mp);
+    SHAPE.stick = { x: sp2.x, y: sp2.y, aspect: res.stick.aspect, angle: res.stick.angle, major: res.stick.major };
+    SHAPE.stickHit++;
+    if (SHAPE.stickHit >= 2 && SHAPE.stickCool <= 0 && shapeCuriousOk()) {
+      SHAPE.stickHit = 0;
+      shapeStickPoke({ x: sp2.x, y: sp2.y });
+    }
+  } else {
+    SHAPE.stick = null;
+    if (SHAPE.stickHit > 0) SHAPE.stickHit--;
+  }
+}
+
+/* ---------- 📐 높은 모서리: 폴짝 올라가 두리번! ---------- */
+function shapeEdgePlay(opts) {
+  if (SHAPE.edge.on || SHAPE.poke.on) return false;
+  if (typeof pengVisible !== 'function' || !pengVisible()) return false;
+  var F = pengFx(), S = F.S || 200;
+  opts = opts || {};
+  var x = (typeof opts.x === 'number') ? opts.x : F.ox;
+  var y = (typeof opts.y === 'number') ? opts.y : F.gy - 0.5 * S;
+  var d;
+  if (typeof opts.y === 'number') d = clamp(y - F.oy, -0.62 * S, 0.30 * S);
+  else d = -0.34 * S;
+  var ny = F.oy + d;
+  if (ny < st.H * 0.22) d += (st.H * 0.22 - ny);
+  if (ny > st.H * 0.92) d -= (ny - st.H * 0.92);
+  var E = SHAPE.edge;
+  E.on = true; E.t = 0; E.phase = 'hop_up'; E.said = false; E.peekT = 0; E.hopSfx = false;
+  E.baseOffY = P.off.y || 0; E.deltaY = d; E.x = x; E.y = y;
+  E.peekDir = (x >= F.ox) ? 1 : -1;
+  E.hopTop = clamp(Math.abs(d) * 0.55, 0.06 * S, 0.22 * S);
+  if (P.idle) { P.idle.st = 'breathe'; P.idle.t = 0; P.idle.doze = 0; P.idle.sit = 0; P.idle.hop = 0; P.idle.roll = 0; P.idle.amp = 0; P.idle.leanT = 0; P.idle.headTiltT = 0; P.idle.sit = 0; P.idle.cool = Math.max(P.idle.cool || 0, 3.0); }
+  P.poutT = 0; P.manualT = 0; P.turnT = 0; P.yawV = 0;
+  SHAPE.edgePlays++;
+  return true;
+}
+function shapeEdgeCancel() {
+  var E = SHAPE.edge;
+  if (!E.on) return;
+  P.off.y = E.baseOffY;
+  E.on = false; E.phase = 'none'; E.t = 0;
+  if (P.idle) { P.idle.roll = 0; P.idle.bob = 0; P.idle.hop = 0; P.idle.sit = 0; P.idle.amp = 0; P.idle.headTiltT = 0; P.idle.cool = Math.max(P.idle.cool || 0, 1.0); }
+  if (DOM.petCap) petCapHide();
+}
+function updateShapeEdge(dt) {
+  var E = SHAPE.edge;
+  if (!E.on) return;
+  if (typeof pengVisible !== 'function' || !pengVisible() || P.air || P.held || P.lying || P.onBed || st.pending || st.fade > 0.06 || st.povGugu) { shapeEdgeCancel(); return; }
+  E.t += dt;
+  var F = pengFx(), S = F.S;
+  var I = P.idle;
+  if (E.phase === 'hop_up') {
+    var k = clamp(E.t / SHAPE_LEDGE_T_HOP, 0, 1);
+    P.off.y = E.baseOffY + E.deltaY * easeOut(k) - Math.sin(k * Math.PI) * E.hopTop;
+    I.amp = 0.6; I.hop = 0; I.roll = 0;
+    if (!E.hopSfx) { E.hopSfx = true; playSfx('pop', 0.25); }
+    if (k >= 1) { E.phase = 'peek'; E.t = 0; E.peekT = 0; P.squash = 0.10; P.squashV = 0; }
+    return;
+  }
+  if (E.phase === 'peek') {
+    P.off.y = E.baseOffY + E.deltaY;
+    var pt = E.t;
+    P.yaw += (Math.sin(pt * 2.2) * 0.62 - P.yaw) * Math.min(1, dt * 6);
+    P.yawV = 0; P.turnT = 0;
+    I.headTiltT = E.peekDir * (0.12 + 0.06 * Math.sin(pt * 3.1));
+    I.hop = Math.abs(Math.sin(pt * 6.2)) * 0.012 * S * (pt < 0.6 ? 1 : 0.25);
+    I.sit += (0.25 - I.sit) * Math.min(1, dt * 6);
+    P.expr = 'surprised'; P.exprT = Math.max(P.exprT || 0, 0.3);
+    if (!E.said) {
+      E.said = true;
+      var h = headScr();
+      petCapShow(SHAPE_LEDGE_CAP, h.x, h.y - 0.16 * h.s, 'curious');
+      HAND.capHideT = 1.7;
+      fxText(clamp(h.x, 100, st.W - 100), h.y - 0.34 * h.s, SHAPE_LEDGE_CAP, '#2f9ae0', 24);
+      fxSparkles(h.x, h.y - 0.2 * h.s, 4);
+      say('구구?', { dur: 1.5 });
+      playSfx('pop', 0.3);
+    } else {
+      HAND.capHideT = Math.max(HAND.capHideT || 0, 0.4);
+      var h2 = headScr();
+      if (DOM.petCap && DOM.petCap.classList.contains('show')) petCapPlace(h2.x, h2.y - 0.16 * h2.s);
+    }
+    E.peekT -= dt;
+    if (E.peekT <= 0) {
+      E.peekT = 0.55;
+      var hh = headScr();
+      fxAdd({ kind: 'text', x: clamp(hh.x + rnd(-0.3, 0.3) * hh.s, 40, st.W - 40), y: hh.y - 0.34 * hh.s, vx: rnd(-14, 14), vy: -26, maxLife: 0.9, text: pick(['✨', '?', '👀']), col: '#2f9ae0', size: 22, rot: rnd(-0.15, 0.15) });
+    }
+    if (E.t >= SHAPE_LEDGE_T_PEEK) { E.phase = 'hop_down'; E.t = 0; }
+    return;
+  }
+  if (E.phase === 'hop_down') {
+    var k2 = clamp(E.t / SHAPE_LEDGE_T_DOWN, 0, 1);
+    P.off.y = E.baseOffY + E.deltaY * (1 - easeOut(k2)) - Math.sin(k2 * Math.PI) * (E.hopTop * 0.6);
+    P.yaw += (0 - P.yaw) * Math.min(1, dt * 8);
+    I.sit += (0 - I.sit) * Math.min(1, dt * 9);
+    I.headTiltT = 0; I.hop = 0;
+    if (k2 >= 1) {
+      P.off.y = E.baseOffY;
+      E.on = false; E.phase = 'none';
+      P.squash = 0.12; P.squashV = 0;
+      P.idle.cool = Math.max(P.idle.cool || 0, 1.2);
+      P.idle.faceFront = true;
+      SHAPE.ledgeCool = SHAPE_LEDGE_COOL;
+      fxDust(F.ox, F.gy + 2, 2);
+      playSfx('pop', 0.22);
+      if (DOM.petCap) petCapHide();
+    }
+    return;
+  }
+}
+
+/* ---------- ✏️ 길쭉한 막대: 다가가 날개로 톡! 톡! 톡! ---------- */
+function shapeStickPoke(opts) {
+  if (SHAPE.poke.on || SHAPE.edge.on) return false;
+  if (typeof pengVisible !== 'function' || !pengVisible()) return false;
+  var F = pengFx(), S = F.S || 200;
+  opts = opts || {};
+  var x = (typeof opts.x === 'number') ? opts.x : F.ox + 0.85 * S;
+  var y = (typeof opts.y === 'number') ? opts.y : F.gy - 0.06 * S;
+  var K = SHAPE.poke;
+  K.on = true; K.t = 0; K.phase = 'notice'; K.said = false; K.pokes = 0; K.pokeT = -9; K.reach = 0; K.tapNow = false;
+  K.x = clamp(x, 24, st.W - 24); K.y = clamp(y, 130, st.H - 70);
+  K.side = (K.x >= F.ox) ? 1 : -1;
+  K.baseOffX = P.off.x || 0;
+  var b = idleBounds();
+  var want = K.x - K.side * 0.52 * S;
+  var lim = 0.30 * S;
+  K.targetOffX = clamp(K.baseOffX + clamp(want - K.baseOffX, -lim, lim), b.min, b.max);
+  if (P.idle) { P.idle.st = 'breathe'; P.idle.t = 0; P.idle.doze = 0; P.idle.sit = 0; P.idle.hop = 0; P.idle.roll = 0; P.idle.amp = 0; P.idle.leanT = 0; P.idle.cool = Math.max(P.idle.cool || 0, 3.2); }
+  P.poutT = 0; P.manualT = 0; P.turnT = 0; P.yawV = 0;
+  SHAPE.stickPokes++;
+  return true;
+}
+function shapePokeCancel() {
+  var K = SHAPE.poke;
+  if (!K.on) return;
+  K.on = false; K.phase = 'none'; K.t = 0; K.reach = 0; K.tapNow = false;
+  if (P.idle) { P.idle.roll = 0; P.idle.bob = 0; P.idle.hop = 0; P.idle.amp = 0; P.idle.headTiltT = 0; P.idle.leanT = 0; P.idle.cool = Math.max(P.idle.cool || 0, 1.0); }
+  if (DOM.petCap) petCapHide();
+}
+function updateShapePoke(dt) {
+  var K = SHAPE.poke;
+  if (!K.on) return;
+  if (typeof pengVisible !== 'function' || !pengVisible() || P.air || P.held || P.lying || P.onBed || st.pending || st.fade > 0.06 || st.povGugu) { shapePokeCancel(); return; }
+  K.t += dt;
+  var F = pengFx(), S = F.S;
+  var I = P.idle;
+  if (K.phase === 'notice') {
+    var dx = K.targetOffX - (P.off.x || 0);
+    var walking = Math.abs(dx) > 1.2;
+    if (walking) {
+      var v = Math.min(Math.abs(dx), 0.22 * S * dt * 2.4 + 0.4);
+      P.off.x = (P.off.x || 0) + (dx > 0 ? 1 : -1) * Math.min(v, Math.abs(dx));
+      I.step += dt * 8.4; I.amp += (1 - I.amp) * Math.min(1, dt * 8);
+      I.roll = Math.sin(I.step) * 0.10 * I.amp;
+      I.bob = Math.abs(Math.sin(I.step)) * 0.024 * S * I.amp;
+      P.yaw += (K.side * 1.0 - P.yaw) * Math.min(1, dt * 6);
+    } else {
+      I.amp += (0 - I.amp) * Math.min(1, dt * 8);
+      I.roll = Math.sin(I.step) * 0.10 * I.amp; I.bob = 0;
+      P.yaw += (K.side * 0.66 - P.yaw) * Math.min(1, dt * 6);
+    }
+    P.yawV = 0; P.turnT = 0;
+    I.headTiltT = K.side * 0.24;
+    I.leanT = K.side * 0.05;
+    I.sit += (0 - I.sit) * Math.min(1, dt * 8);
+    P.expr = 'surprised'; P.exprT = Math.max(P.exprT || 0, 0.35);
+    if (!K.said) {
+      K.said = true;
+      var h = headScr();
+      petCapShow(SHAPE_STICK_CAP, h.x, h.y - 0.16 * h.s, 'curious');
+      HAND.capHideT = 2.6;
+      fxText(clamp(h.x, 100, st.W - 100), h.y - 0.34 * h.s, SHAPE_STICK_CAP, '#2f9ae0', 24);
+      fxSparkles(K.x, K.y, 3);
+      say('구....?', { voice: 'gu', dur: 1.6 });
+      playSfx('pop', 0.3);
+    }
+    if (K.t >= 0.85) { K.phase = 'poke'; K.t = 0; K.pokeT = 0.15; K.pokes = 0; }
+    return;
+  }
+  if (K.phase === 'poke') {
+    P.yaw += (K.side * 0.58 - P.yaw) * Math.min(1, dt * 5);
+    I.headTiltT = K.side * 0.18;
+    I.amp += (0 - I.amp) * Math.min(1, dt * 9); I.roll = 0; I.bob = 0;
+    I.sit += (0 - I.sit) * Math.min(1, dt * 8);
+    P.expr = 'surprised'; P.exprT = Math.max(P.exprT || 0, 0.3);
+    K.pokeT -= dt;
+    K.tapNow = K.pokeT > 0.24;
+    if (K.tapNow) K.reach += (1 - K.reach) * Math.min(1, dt * 22);
+    else K.reach += (0.28 - K.reach) * Math.min(1, dt * 14);
+    if (K.pokeT <= 0 && K.pokes < 3) {
+      K.pokes++;
+      K.pokeT = 0.58;
+      fxText(clamp(K.x, 50, st.W - 50), K.y - 26, '톡!', '#ff7a2e', 26);
+      fxImpact(K.x, K.y);
+      fxSparkles(K.x, K.y, 2);
+      fxAdd({ kind: 'text', x: clamp(K.x + rnd(-16, 16), 30, st.W - 30), y: K.y - 62, vx: rnd(-10, 10), vy: -34, maxLife: 0.95, text: '?', col: '#2f9ae0', size: 26, rot: rnd(-0.2, 0.2) });
+      playSfx('pop', 0.34);
+      P.squash = 0.07; P.squashV = 0;
+      try { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+    }
+    HAND.capHideT = Math.max(HAND.capHideT || 0, 0.4);
+    var h2 = headScr();
+    if (DOM.petCap && DOM.petCap.classList.contains('show')) petCapPlace(h2.x, h2.y - 0.16 * h2.s);
+    if (K.pokes >= 3 && K.pokeT <= 0.20) { K.phase = 'done'; K.t = 0; }
+    return;
+  }
+  if (K.phase === 'done') {
+    K.reach += (0 - K.reach) * Math.min(1, dt * 12);
+    P.yaw += (0 - P.yaw) * Math.min(1, dt * 5);
+    I.headTiltT = 0; I.leanT = 0; I.roll = 0; I.bob = 0;
+    if (K.t >= 0.45) {
+      K.on = false; K.phase = 'none'; K.reach = 0; K.tapNow = false;
+      P.idle.cool = Math.max(P.idle.cool || 0, 1.2);
+      P.idle.faceFront = true;
+      P.squash = 0.10; P.squashV = 0;
+      SHAPE.stickCool = SHAPE_STICK_COOL;
+      if (DOM.petCap) petCapHide();
+    }
+    return;
+  }
+}
+
+function updateShape(dt) {
+  if (SHAPE.ledgeCool > 0) SHAPE.ledgeCool = Math.max(0, SHAPE.ledgeCool - dt);
+  if (SHAPE.stickCool > 0) SHAPE.stickCool = Math.max(0, SHAPE.stickCool - dt);
+  updateShapeEdge(dt);
+  updateShapePoke(dt);
+}
+function shapeOnScene() {
+  var E = SHAPE.edge, K = SHAPE.poke;
+  if (E.on) { P.off.y = E.baseOffY; E.on = false; E.phase = 'none'; }
+  if (K.on) { K.on = false; K.phase = 'none'; K.reach = 0; }
+  SHAPE.ledgeHit = 0; SHAPE.stickHit = 0; SHAPE.acc = 0;
+  if (DOM.petCap) petCapHide();
+}
+
+/* ---------- 그리기: 막대로 뻗는 날개 + 톡 순간 반짝 링 ---------- */
+function drawShapeCuriosity(ctx) {
+  var K = SHAPE.poke;
+  if (!K.on || K.reach <= 0.02) return;
+  if (typeof pengVisible !== 'function' || !pengVisible()) return;
+  var F = pengFx(), S = F.S;
+  var side = K.side || 1;
+  var sx = F.ox + side * 0.28 * S, sy = F.oy - 0.56 * S;
+  var restX = F.ox + side * 0.45 * S, restY = F.oy - 0.44 * S;
+  var tx = K.x - side * 4, ty = K.y - 6;
+  var r = clamp(K.reach, 0, 1);
+  var ex = lerp(restX, tx, r), ey = lerp(restY, ty, r);
+  var mx = lerp(sx, ex, 0.55) + side * 10, my = lerp(sy, ey, 0.45) - 0.10 * S * r;
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(14,10,24,0.22)'; ctx.lineWidth = 0.14 * S;
+  ctx.beginPath(); ctx.moveTo(sx, sy + 0.02 * S); ctx.quadraticCurveTo(mx, my + 0.03 * S, ex, ey + 0.03 * S); ctx.stroke();
+  var g = ctx.createLinearGradient(sx, sy, ex, ey);
+  g.addColorStop(0, '#33333d'); g.addColorStop(0.6, '#4a4a56'); g.addColorStop(1, '#2c2c36');
+  ctx.strokeStyle = g; ctx.lineWidth = 0.125 * S;
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 0.045 * S;
+  ctx.beginPath(); ctx.moveTo(sx + side * 0.01 * S, sy - 0.01 * S); ctx.quadraticCurveTo(mx, my - 0.015 * S, ex, ey - 0.01 * S); ctx.stroke();
+  ctx.fillStyle = '#3a3a45';
+  ctx.beginPath(); ctx.ellipse(ex, ey, 0.07 * S, 0.055 * S, side * 0.3, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  ctx.beginPath(); ctx.ellipse(ex - side * 0.01 * S, ey - 0.015 * S, 0.03 * S, 0.02 * S, 0, 0, TAU); ctx.fill();
+  if (K.tapNow) {
+    var pr = 0.5 + 0.5 * Math.sin(st.t * 30);
+    ctx.strokeStyle = 'rgba(255,170,60,' + (0.5 + 0.4 * pr).toFixed(3) + ')'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(tx, ty, 0.08 * S + 4 * pr, 0, TAU); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* 모서리 놀이로 발이 올라간 만큼 바닥 그림자도 같이 올라가게 */
+function pengGroundShift() {
+  if (typeof SHAPE === 'undefined' || !SHAPE || !SHAPE.edge || !SHAPE.edge.on) return 0;
+  return (P.off.y || 0) - (SHAPE.edge.baseOffY || 0);
+}
+
+/* 테스트·데모 훅: 모서리 놀이 / 막대 톡톡 한 번씩! */
+window.__guguTriggerEdgePlay = function (opts) { return shapeEdgePlay(opts || {}); };
+window.__guguTriggerStickPoke = function (opts) { return shapeStickPoke(opts || {}); };
+
+
 /* ===== update.js ===== */
 /* =====================================================================
    🔄 앱 업데이트 알림 — 새 버전이 되면 앱에 들어왔을 때 작은 창으로 [업데이트] 버튼
    (저장된 진행값은 절대 지우지 않음 · gugu_app_version 만 새로 기록)
    ===================================================================== */
-var APP_VERSION = 'v5.1 AR · 2026-12-31';
+var APP_VERSION = 'v5.2 AR · 2026-12-31';
 var APP_VERSION_KEY = 'gugu_app_version';
 var UPDATE_NOTES = [
-  '🌍 카메라를 돌려도 구구가가가 처음 놓아 둔 그 자리에 그대로 있어요!',
-  '😴 가끔 두 발을 앞으로 쭉 뻗고 앉아 Zzz 졸아요',
-  '🧱 블록이 진짜 나무 장난감 블록처럼! 허공에서 톡 치면 흔들흔들 → 와르르 → 융앙!!',
-  '🥔 열린 감자칩 봉지에서 한 장 쏙 뺏으면 "어?! 내 건데!!"',
-  '📷 카메라를 못 쓰는 앱에서도 기본 모드로 터치로 잘 놀아요',
-  '🎥 실시간 카메라 화면이 멈추지 않게 더 매끄럽게!'
+  '🐧 카메라를 돌려 구구가가가 멀어지면 아장아장 걸어서 따라와요!',
+  '👗 옷장이 생겼어요! 유치원 모자 · 비옷 · 우산 · 패딩 · 티셔츠를 끌어다 입혀요',
+  '📐 책상 모서리 같은 높은 곳을 보면 폴짝 올라가서 두리번!',
+  '✏️ 연필처럼 길쭉한 막대 모양을 보면 날개로 톡톡! "구....? 이거 뭐야?"',
+  '👕 모자 + 옷 + 우산은 같이 입을 수 있고, 껐다 켜도 그대로 기억해요',
+  '🧹 다 벗기 버튼으로 한 번에 벗겨요'
 ];
 var UPD = { swWaiting: null, lastShown: -1 };
 
@@ -11735,6 +13198,7 @@ function onMove(e) {
       AR.anchorY = (p.y + st.drag.wgoY) - ab.my - (AR.gf || 0);
       P.off.x = 0; P.off.y = 0;
       if (typeof arAnchorClamp === 'function') arAnchorClamp();
+      AR.dispX = AR.anchorX; AR.dispY = AR.anchorY;
       return;
     }
     // ✥ 옮기기: 손가락을 따라 구구가가를 화면 안쪽으로 옮긴다
@@ -12056,6 +13520,8 @@ function drawFrame() {
   if (typeof drawFoodHalo === 'function') drawFoodHalo(ctx);
   if (typeof drawAirGrabHalo === 'function') drawAirGrabHalo(ctx);
   if (typeof drawHandHalo === 'function') drawHandHalo(ctx);
+  if (typeof drawWardHalo === 'function') drawWardHalo(ctx);
+  if (typeof drawShapeCuriosity === 'function') drawShapeCuriosity(ctx);
   drawFX(ctx);
   if (typeof AR !== 'undefined' && AR.active && AR.scanning) drawARScanOverlay(ctx);
   ctx.restore();
@@ -12090,6 +13556,8 @@ function update(dt) {
   }
   updatePenguin(dt);
   if (typeof updateIdleAuto === 'function') updateIdleAuto(dt);
+  if (typeof updateARFollow === 'function') updateARFollow(dt);
+  if (typeof updateShape === 'function') updateShape(dt);
   if (typeof updateBlocks === 'function') updateBlocks(dt);
   if (typeof updateChips === 'function') updateChips(dt);
   if (typeof updateRice === 'function') updateRice(dt);
@@ -12296,6 +13764,7 @@ function boot() {
   if (typeof GU !== 'undefined' && GU) GU.on = false;
   if (typeof SKY !== 'undefined' && SKY) SKY.on = false;
   if (typeof initShell === 'function') initShell();
+  if (typeof initWard === 'function') initWard();
   if (typeof initGuide === 'function') initGuide();
   if (typeof initUpdateModal === 'function') initUpdateModal();
   // 📱 deviceorientation 보조(있으면) 초기화 후, 시작하자마자 실시간 카메라 AR로!
@@ -12356,6 +13825,7 @@ window.__gugu = {
   updateIdleAuto: updateIdleAuto, idleBounds: idleBounds, idleAllowed: idleAllowed, idleReset: idleReset, idleNext: idleNext, idleSet: idleSet, setIdleAuto: setIdleAuto, idleOnScene: idleOnScene, startWiggle: startWiggle, WIG_CAPS: WIG_CAPS, startSitDoze: startSitDoze, idleDozeEnd: idleDozeEnd,
   BLK_COLS: BLK_COLS, blockStart: blockStart, blockFinish: blockFinish, blockCancel: blockCancel, blockReady: blockReady, updateBlocks: updateBlocks, drawBlocks: drawBlocks, drawToyBlock: drawToyBlock, blockTowerX: blockTowerX, blockTowerY: blockTowerY, blockGroundX: blockGroundX, blockOnScene: blockOnScene,
   blockPokeReady: blockPokeReady, blkTowerBox: blkTowerBox, blockPoke: blockPoke, blockCollapseStart: blockCollapseStart, blockCryStart: blockCryStart, blockPokeTidy: blockPokeTidy, blockCryClear: blockCryClear, blkTexture: blkTexture,
+  blockForceStart: blockForceStart, blockAutoAllowed: blockAutoAllowed, blockStartUser: function () { return blockForceStart(); },
   CHIPS: CHIPS, CHIPS_FILE: CHIPS_FILE, CHIPS_IMG: CHIPS_IMG, CHIPS_READY: CHIPS_READY, CHIPS_CAPS: CHIPS_CAPS, loadChipsImages: loadChipsImages,
   chipsStart: chipsStart, chipsFinish: chipsFinish, chipsCancel: chipsCancel, updateChips: updateChips, drawChips: drawChips, chipsGeom: chipsGeom, chipsOnScene: chipsOnScene, drawCream: drawCream,
   RICE: RICE, FOOD: FOOD, riceStart: riceStart, riceCalm: riceCalm, riceCancel: riceCancel, updateRice: updateRice, drawRice: drawRice, drawFoodHalo: drawFoodHalo,
@@ -12366,7 +13836,14 @@ window.__gugu = {
   arRetryCamera: arRetryCamera,
   APP_VERSION: APP_VERSION, APP_VERSION_KEY: APP_VERSION_KEY, UPDATE_NOTES: UPDATE_NOTES, UPD: UPD,
   showUpdateModal: showUpdateModal, hideUpdateModal: hideUpdateModal, updateApply: updateApply, initUpdateModal: initUpdateModal, updateStoredVersion: updateStoredVersion,
-  GUIDE: GUIDE, GUIDE_STEPS: GUIDE_STEPS, GUIDE_KEY: GUIDE_KEY, guideShow: guideShow, guideClose: guideClose, guideNext: guideNext, guideRender: guideRender, guideOpenAgain: guideOpenAgain, initGuide: initGuide
+  GUIDE: GUIDE, GUIDE_STEPS: GUIDE_STEPS, GUIDE_KEY: GUIDE_KEY, guideShow: guideShow, guideClose: guideClose, guideNext: guideNext, guideRender: guideRender, guideOpenAgain: guideOpenAgain, initGuide: initGuide,
+  /* 👗 옷장 · 📐 오프라인 모양·모서리 감지 · 🐧 아장아장 따라오기 */
+  WARD: WARD, WARD_ITEMS: WARD_ITEMS, WARD_SAVE_KEYS: WARD_SAVE_KEYS, wardItem: wardItem, wardLoadSaved: wardLoadSaved, wardSave: wardSave, wardWear: wardWear, wardClear: wardClear, wardRefreshUI: wardRefreshUI,
+  wardTrayOpen: wardTrayOpen, wardTrayClose: wardTrayClose, wardTrayToggle: wardTrayToggle, wardBindItem: wardBindItem, wardDragReset: wardDragReset, wardOverPenguin: wardOverPenguin, wardWornCount: wardWornCount,
+  drawWardHalo: drawWardHalo, drawWardIcon: drawWardIcon, drawPenguinOutfitBack: drawPenguinOutfitBack, drawPenguinOutfitFront: drawPenguinOutfitFront, initWard: initWard, shellTrayOpen: shellTrayOpen,
+  SHAPE: SHAPE, SHAPE_LEDGE_CAP: SHAPE_LEDGE_CAP, SHAPE_STICK_CAP: SHAPE_STICK_CAP, SHAPE_LEDGE_MIN: SHAPE_LEDGE_MIN, SHAPE_STICK_EDGE: SHAPE_STICK_EDGE,
+  shapeAnalyzeLuma: shapeAnalyzeLuma, shapeSample: shapeSample, shapeCuriousOk: shapeCuriousOk, shapeEdgePlay: shapeEdgePlay, shapeEdgeCancel: shapeEdgeCancel, shapeStickPoke: shapeStickPoke, shapePokeCancel: shapePokeCancel, updateShape: updateShape, updateShapeEdge: updateShapeEdge, updateShapePoke: updateShapePoke, shapeOnScene: shapeOnScene, drawShapeCuriosity: drawShapeCuriosity,
+  ARW: ARW, ARW_CAPS: ARW_CAPS, arFollowCanWalk: arFollowCanWalk, arFollowStart: arFollowStart, arFollowCancel: arFollowCancel, updateARFollow: updateARFollow, pengGroundShift: pengGroundShift, handTexScore: handTexScore, AR_PAN_MIN: AR_PAN_MIN, AR_ORIENT_PUSH: AR_ORIENT_PUSH
 };
 
 boot();
@@ -12380,7 +13857,7 @@ if ('serviceWorker' in navigator) {
       console.warn('Service worker registration failed:', err);
     });
   });
-  /* v5.1: 새 서비스 워커가 활성화되면 한 번 새로고침해서 최신 화면으로 바꿔요 */
+  /* v5.2: 새 서비스 워커가 활성화되면 한 번 새로고침해서 최신 화면으로 바꿔요 */
   var swRefreshed = false;
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (swRefreshed) return;
